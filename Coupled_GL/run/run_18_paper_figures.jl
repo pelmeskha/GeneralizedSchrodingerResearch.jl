@@ -95,7 +95,7 @@ end
 # ===========================================================================
 let
     function panel_conv(files, xcol, ycol, labels, colors, shapes, xlab; fit=true)
-        p = plot(xlabel=xlab, ylabel="max relative error, %", legend=:best, dpi=300, yscale=:log10)
+        p = plot(xlabel=xlab, ylabel="max relative error, %", legend=:best, dpi=300, xscale=:log10, yscale=:log10)
         for (f, lab, col, sh) in zip(files, labels, colors, shapes)
             hdr, d = loadcsv(joinpath(RESULTS_DIR, "convergence", f))
             x = getcol(hdr, d, xcol); y = getcol(hdr, d, ycol)
@@ -118,7 +118,7 @@ let
     title!(pb, "(b) Fourier, Δt")
 
     # finite-difference exact modes
-    pc = plot(xlabel="step", ylabel="max relative error, %", legend=:best, dpi=300, yscale=:log10)
+    pc = plot(xlabel="step", ylabel="max relative error, %", legend=:best, dpi=300, xscale=:log10, yscale=:log10)
     for (f, xcol, lab, col, sh) in [
         ("fd_convergence_mode_dz_dirichlet.csv", "dz", "FD mode Δz", :purple, :utriangle),
         ("fd_convergence_mode_dt_dirichlet.csv", "dT", "FD mode Δt", :orange, :diamond)]

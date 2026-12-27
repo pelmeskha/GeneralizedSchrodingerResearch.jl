@@ -33,6 +33,16 @@ with $\Delta=\varphi_v-\varphi_u$. Substituting \eqref{eq:amp-phase} into the de
 
 Thus the nonlinearity rotates the pair $(S_1,S_2)$ about the $S_3$ axis with angular velocity $\frac{2\gamma}{3}S_3$, while $S_3$ is conserved pointwise. This is the conservative counterpart of nonlinear polarization rotation \cite{Maker1964,Winful1985,Boyd2020}: for a linearly polarized field ($S_3=0$) the rotation rate vanishes, while an elliptically polarized field rotates.
 
+\begin{remark}
+The conservation of $S_3$ is specific to the isotropic Kerr tensor and is not a generic property of Kerr/FWM coupling. For general coefficients
+$N_u=i\gamma[(|u|^2+A|v|^2)u+Bv^2u^*]$ (and the symmetric expression for $v$) one finds
+\begin{equation}
+\label{eq:general-S3}
+\frac{\partial S_3}{\partial z}=2\gamma r_ur_v\left(r_u^2-r_v^2\right)(A+B-1)\cos\Delta .
+\end{equation}
+Thus $\partial_zS_3=0$ requires $A+B=1$, which holds for the isotropic fibre tensor ($A=2/3$, $B=1/3$) and also in the Manakov limit ($A=1$, $B=0$), but fails for other choices such as $A=B=1$. The identities \eqref{eq:local-stokes}--\eqref{eq:global-identities} are therefore consequences of the specific $1:2/3:1/3$ tensor of Eq.~\eqref{eq:model}.
+\end{remark}
+
 \begin{proposition}[Global Stokes identities]
 \label{prop:global}
 Let $g=0$ and assume periodic or decaying boundary conditions in $t$. Then the global Stokes integrals $G_i=\int S_i\,dt$ satisfy
@@ -47,10 +57,17 @@ Let $g=0$ and assume periodic or decaying boundary conditions in $t$. Then the g
 In particular, the global circular component $G_3$ is exactly conserved.
 \end{proposition}
 \begin{proof}
-For $g=0$ the linear operator \eqref{eq:linear} satisfies $\hat L^\dagger=-\hat L^*$, where $\hat L^\dagger$ is the formal adjoint with respect to the $L^2$ inner product and $\hat L^*$ is the complex conjugate of the operator coefficients. Indeed, $\partial_t^\dagger=-\partial_t$ and $(\partial_t^2)^\dagger=\partial_t^2$, so $\hat L^\dagger=i\Delta\beta/2+\delta\partial_t-i\beta_2\partial_t^2/2=-\hat L^*$. Hence for any two solutions of the linear equation,
+For $g=0$ the linear operator \eqref{eq:linear} is skew-adjoint with respect to the $L^2$ inner product $\langle f,g\rangle=\int fg^*dt$: $\hat L^H=-\hat L$. Indeed, $\partial_t^H=-\partial_t$, $(\partial_t^2)^H=\partial_t^2$, and the imaginary coefficients change sign under Hermitian conjugation, so
 \begin{equation}
 \label{eq:adjoint}
-\frac{d}{dz}\int u v^*\,dt=\int\left[(\hat Lu)v^*+u(\hat L^*v^*)\right]dt=\int u\left(\hat L^\dagger+\hat L^*\right)v^*\,dt=0.
+\hat L^H=-\frac{i\Delta\beta}{2}+\delta\partial_t+\frac{i\beta_2}{2}\partial_t^2=-\hat L.
+\end{equation}
+Hence for any two solutions of the linear equation,
+\begin{equation}
+\label{eq:adjoint-conservation}
+\frac{d}{dz}\langle u,v\rangle=\langle \hat Lu,v\rangle+\langle u,\hat Lv\rangle
+=\langle u,\hat L^H v\rangle+\langle u,\hat Lv\rangle
+=\langle u,(\hat L^H+\hat L)v\rangle=0.
 \end{equation}
 The same argument gives $\frac{d}{dz}\int|u|^2dt=\frac{d}{dz}\int|v|^2dt=0$ for the linear part. Therefore the linear terms contribute nothing to $dG_i/dz$, and the nonlinear contributions are given by Proposition~\ref{prop:local} integrated over $t$.
 \end{proof}
@@ -75,7 +92,7 @@ which is the component form of \eqref{eq:global-identities}. Writing $u=|u|e^{i\
 To excite the exchange we take as initial condition the exact bright soliton in $u$ and a small quadrature component in $v$:
 \begin{equation}
 \label{eq:exchange-ic}
-u(0,t)=A\,\mathrm{sech}(\eta t)\,e^{-i\omega t},\qquad v(0,t)=0.1\,e^{i\pi/4}u(0,t),
+u(0,t)=A\,\mathrm{sech}(\eta c_0 t)\,e^{-i\omega t},\qquad v(0,t)=0.1\,e^{i\pi/4}u(0,t),
 \end{equation}
 with the bright-soliton parameters of Table~\ref{tab:params} ($\beta_2=0.025$, $\Omega_g=10$, $\Delta\beta=25$, $\gamma=-0.014$, $k=13$, $c_0=1.4$, $\omega=5$). The simulation is performed in the frame moving with the pulse, i.e.\ with $\delta\mapsto\delta-1/c_0$; the window is $t\in[-5,5]$ with $\Delta t=0.021$, and $z\in[0,50]$ with $\Delta z=0.0022$. At $z=0$ this gives $E_u=53.059$, $E_v=0.531$, $G_0=53.589$ and normalized Stokes components $n_1=0.980$, $n_2=n_3=0.140$.
 
@@ -174,7 +191,7 @@ together with the complex-conjugate equations. For the scalar soliton ($Q=0$) th
 \label{eq:lin-scalar}
 \partial_z q=a_2q''+a_0q+i\gamma\left(\tfrac{2}{3}Y^2q+\tfrac{1}{3}Y^2q^*\right).
 \end{equation}
-We discretize \eqref{eq:lin-p}--\eqref{eq:lin-scalar} with Fourier collocation in $w$ ($N=512$ on the periodic interval $[-c_0L,c_0L]$ corresponding to $t\in[-L,L]$) and compute the eigenvalues of the resulting $4N\times4N$ (or $2N\times2N$) matrix.
+We discretize \eqref{eq:lin-p}--\eqref{eq:lin-scalar} with Fourier collocation in $w$ ($N=512$ on the periodic interval $[-c_0L,c_0L]$ corresponding to $t\in[-L,L]$) and compute the eigenvalues of the resulting $4N\times4N$ (or $2N\times2N$) matrix. Because the conservative system is Hamiltonian, the linearized spectrum is symmetric under $\lambda\mapsto\lambda^*$, $\lambda\mapsto-\lambda$ and $\lambda\mapsto-\lambda^*$: eigenvalues occur in pairs or in complex quartets. After a constant unitary change of variables ($q\mapsto iq$ for the circular family) the discretized operator takes the form $M=iK$ with $K$ real; purely imaginary eigenvalues correspond to real eigenvalues of $K$, while a complex quartet would signal an instability. The numerically observed spectra contain no off-axis quartets.
 
 Figure~\ref{fig:stability}(a,b) shows the spectra. For the scalar soliton with the bright parameters of Table~\ref{tab:params} ($\eta=10.61$, $L=1$) the largest real part is $2.7\times10^{-6}$; for the linear- and circular-polarization vector solitons (parameters of Table~\ref{tab:params}, $L=10$) the largest real parts are $2.0\times10^{-7}$ and $3.5\times10^{-11}$, respectively. These values are at the level of roundoff of the diagonalization: all eigenvalues lie on the imaginary axis and the solitons are spectrally stable. The zero eigenvalues correspond to the symmetries of the problem (translation, global phase and the one-parameter linear-polarization family); for the scalar $v$ sector the zero eigenvalue has algebraic multiplicity two and geometric multiplicity one, i.e.\ a Jordan block of length two (we verified $\mathrm{nullity}(M)=1$ and $\mathrm{nullity}(M^2)=2$). Consequently a generic perturbation excites a generalized neutral mode whose amplitude grows linearly in $z$, and the energy in $v$ grows quadratically:
 \begin{equation}
@@ -243,14 +260,36 @@ The exchange experiments of Fig.~\ref{fig:energy-gamma} show that increasing $|\
 \label{fig:radiation}
 \end{figure}
 
+\subsection{Gain and the breaking of $G_3$ conservation}
+\label{sec:gain}
+
+The conservation law $dG_3/dz=0$ of Proposition~\ref{prop:global} relies on $g=0$: for $g\neq0$ the linear operator is no longer skew-adjoint, and the gain and gain-dispersion terms break the identity. As a first dissipative test we integrate the exchange initial condition \eqref{eq:exchange-ic} with the bright parameters of Table~\ref{tab:params} and a constant gain $g>0$ over $z\in[0,20]$ (same window and steps as in Fig.~\ref{fig:energy-gamma}). Table~\ref{tab:gain} lists the total energy $G_0$, the normalized circular component $n_3=G_3/G_0$ and the imbalance $n_1$ at $z=20$. While $n_3$ stays at $0.1400$ for $g=0$, it drifts to $0.1426$, $0.1453$ and $0.1510$ for $g=0.005$, $0.01$ and $0.02$, and the exchange amplitude is modified. Thus gain moves the Stokes vector off the latitude circle; saturable gain, a saturable absorber and the polarization controller can therefore generate the polarization-resolved dynamics of Ref.~\cite{Ma2026}. A complete dissipative cavity analysis is left for future work.
+
+\begin{table}[H]
+\centering
+\caption{Effect of a constant gain on the exchange run at $z=20$ (initial condition \eqref{eq:exchange-ic}, bright parameters of Table~\ref{tab:params}).}
+\label{tab:gain}
+\small
+\begin{tabular}{c c c c}
+\toprule
+$g$ & $G_0(20)$ & $n_3(20)$ & $n_1(20)$\\
+\midrule
+0 & 53.59 & 0.1400 & 0.986\\
+0.005 & 53.80 & 0.1426 & 0.976\\
+0.01 & 54.27 & 0.1453 & 0.954\\
+0.02 & 55.59 & 0.1510 & 0.852\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Implications for polarization-resolved chaos}
 \label{sec:implications}
 
-The results above allow us to separate the conservative polarization dynamics from the genuinely dissipative effects that drive the chaotic behaviour reported in Ref.~\cite{Ma2026}.
+The results above allow us to separate the conservative polarization dynamics from the genuinely dissipative effects that drive the chaotic behaviour reported in Ref.~\cite{Ma2026}. We stress that the remarks below concern the written conventions and the reproducibility of the diagnostics; they do not question the polarization-resolved phenomenology reported there.
 
 \begin{enumerate}
 \item \emph{PLVS.} A polarization-locked vector soliton is a state with a fixed normalized Stokes vector. In the conservative model the exact vector solitons are precisely the fixed points of the nonlinear Stokes dynamics: the linear-polarization family lies on the equator $n_3=0$ with arbitrary $n_1=\cos2\theta$, $n_2=\sin2\theta$, and the circular family sits at the poles $n_3=\pm1$. Because $\sin2\psi_0=0$ for these states, the FWM exchange vanishes, consistent with the locked polarization observed in Ref.~\cite{Ma2026}. In the presence of gain, saturation and the saturable absorber, the Stokes vector is no longer fixed by the conservative identities, but the locked state remains a natural attractor.
 \item \emph{PRVS.} When the relative phase is unlocked, the conservative dynamics rotates $(n_1,n_2)$ about $n_3$ at the nonlinear polarization rotation rate \eqref{eq:cc-omega}, with $n_3$ conserved. This rotation is the conservative core of the polarization-rotating dynamics. Period-doubling cascades and chaos require the dissipation terms of the cavity model (saturable gain, saturable absorber and polarization controller), which break the conservation of $G_3$ and allow the Stokes vector to leave the latitude circle. The validated solver and the Stokes diagnostics used here provide a direct route to reproduce and extend the parameter scans of Ref.~\cite{Ma2026}.
-\item \emph{Birefringence sign.} Equation (1) of Ref.~\cite{Ma2026} has $\sigma=+1$, so its $\Delta\beta$ term is a common phase and the beat length $L_b$ does not produce linear birefringence. Our test shows that with the standard opposite-sign birefringence ($\sigma=-1$) the coherent exchange is suppressed and the common-carrier vector solitons cease to be stationary. The PLVS/PRVS distinction reported in Ref.~\cite{Ma2026} must therefore arise from the polarization-controller map and the saturable absorber (and, if the intended model has opposite signs, from the interplay of that map with the suppressed exchange), not from $L_b$ alone. Specifying the sign convention is essential for reproducing those results.
-\item \emph{Stokes definitions.} The Stokes parameters of Ref.~\cite{Ma2026} contain typographical errors: $S_1$ should be $|u|^2-|v|^2$ and $S_3$ should be $2\,\mathrm{Im}(u^*v)$ (with the conventional choice used here). The present analysis provides consistent definitions and exact identities that can be used to check the numerical diagnostics.
+\item \emph{Birefringence sign.} Equation~(1) of Ref.~\cite{Ma2026} (p.~2) has $\sigma=+1$, so its $\Delta\beta$ term is a common phase and the beat length $L_b$ does not produce linear birefringence. Our test shows that with the standard opposite-sign birefringence ($\sigma=-1$) the coherent exchange is suppressed and the common-carrier vector solitons cease to be stationary. The PLVS/PRVS distinction reported in Ref.~\cite{Ma2026} must therefore arise from the polarization-controller map and the saturable absorber (and, if the intended model has opposite signs, from the interplay of that map with the suppressed exchange), not from $L_b$ alone. Specifying the sign convention is essential for reproducing those results.
+\item \emph{Stokes definitions.} The Stokes parameters of Ref.~\cite{Ma2026} (Eq.~(5), p.~4) contain typographical errors: $S_1$ should be $|u|^2-|v|^2$ and $S_3$ should be $2\,\mathrm{Im}(u^*v)$ (with the conventional choice used here). The present analysis provides consistent definitions and exact identities that can be used to check the numerical diagnostics.
 \end{enumerate}

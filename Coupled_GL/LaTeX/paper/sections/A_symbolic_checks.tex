@@ -1,7 +1,7 @@
 \section{Symbolic verification}
 \label{app:checks}
 
-All analytical formulas in Sec.~\ref{sec:analytical} and Sec.~\ref{sec:polarization} were checked symbolically with SymPy~1.14. The checks are collected in the script \texttt{Coupled\_GL/\allowbreak LaTeX/\allowbreak paper/\allowbreak checks/\allowbreak symbolic\_checks.py} (44 identities, all passing). The script verifies:
+All analytical formulas in Sec.~\ref{sec:analytical} and Sec.~\ref{sec:polarization} were checked symbolically with SymPy~1.14. The checks are collected in the script \texttt{Coupled\_GL/\allowbreak LaTeX/\allowbreak paper/\allowbreak checks/\allowbreak symbolic\_checks.py} (46 identities, all passing). The script verifies:
 \begin{itemize}
 \item the traveling-wave reduction of the scalar equation: the coefficients of $y_{ww}$, $y_w$, $y$, $y^3$ in Eq.~\eqref{eq:tw-res}, the real part at $g=0$ and $\delta=(1-\beta_2c_0\omega)/c_0$, and the reduction to Eq.~\eqref{eq:ode} with the coefficients \eqref{eq:xi};
 \item the first integral \eqref{eq:firstint};
@@ -11,7 +11,7 @@ All analytical formulas in Sec.~\ref{sec:analytical} and Sec.~\ref{sec:polarizat
 \item the vector reduction \eqref{eq:vec-res}--\eqref{eq:vec-coeff} and the monomial conditions \eqref{eq:vec-mono};
 \item the vector families \eqref{eq:vec-linear}--\eqref{eq:vec-circ} and the phase condition $\sin2\psi_0=0$;
 \item the no-go theorem (the steps of the proof of Theorem~\ref{thm:nogo});
-\item the energy balance \eqref{eq:exchange} and the local Stokes equations \eqref{eq:local-stokes};
+\item the energy balance \eqref{eq:exchange}, the local Stokes equations \eqref{eq:local-stokes}, and the general-coefficient identity \eqref{eq:general-S3} (including the isotropic and Manakov cases);
 \item the collective-coordinate equations \eqref{eq:cc-ode}, the Hamiltonian \eqref{eq:cc-H} and the linear frequency \eqref{eq:cc-omega} around the circular fixed point.
 \end{itemize}
 The numerical verification of the global Stokes identities \eqref{eq:global-identities} is shown in Fig.~\ref{fig:stokes-balance}; the numerical validation of the exact solutions is shown in Figs.~\ref{fig:val-tanh}--\ref{fig:val-bright}.

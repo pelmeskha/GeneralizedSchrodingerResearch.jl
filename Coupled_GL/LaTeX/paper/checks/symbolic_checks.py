@@ -269,6 +269,29 @@ print('   d phi_v/dz =', sp.simplify(dpv))
 print('   d Delta/dz =', sp.simplify(dDelta))
 
 # ===========================================================================
+# 9b. General Kerr coefficients (1,A,B): S3 is conserved only when A+B=1
+# ===========================================================================
+Ac, Bc = sp.symbols('A B', real=True)
+Ds2 = sp.symbols('Delta_g', real=True)
+u_g = ru*sp.exp(sp.I*pu); v_g = rv*sp.exp(sp.I*pv)
+uz_g = sp.I*gamma*((ru**2 + Ac*rv**2)*u_g + Bc*v_g**2*sp.conjugate(u_g))
+vz_g = sp.I*gamma*((rv**2 + Ac*ru**2)*v_g + Bc*u_g**2*sp.conjugate(v_g))
+subDg = {pv: pu + Ds2}
+du2g = sp.simplify(sp.trigsimp((2*sp.re(sp.conjugate(u_g)*uz_g)).subs(subDg)))
+dv2g = sp.simplify(sp.trigsimp((2*sp.re(sp.conjugate(v_g)*vz_g)).subs(subDg)))
+drug = sp.simplify(sp.trigsimp(du2g/(2*ru)))
+drvg = sp.simplify(sp.trigsimp(dv2g/(2*rv)))
+dpug = sp.simplify(sp.trigsimp(sp.im(sp.expand(uz_g/u_g)).subs(subDg)))
+dpvg = sp.simplify(sp.trigsimp(sp.im(sp.expand(vz_g/v_g)).subs(subDg)))
+dDg = sp.simplify(dpvg - dpug)
+S3g = 2*ru*rv*sp.sin(Ds2)
+dS3g = sp.simplify(sp.trigsimp(sp.diff(S3g, ru)*drug + sp.diff(S3g, rv)*drvg + sp.diff(S3g, Ds2)*dDg))
+check('general Kerr (1,A,B): dS3/dz = 2 gamma r_u r_v (r_u^2-r_v^2)(A+B-1) cos(Delta)',
+      sp.simplify(dS3g - 2*gamma*ru*rv*(ru**2 - rv**2)*(Ac + Bc - 1)*sp.cos(Ds2)))
+check('general Kerr: S3 conserved for isotropic tensor A=2/3, B=1/3',
+      sp.simplify(dS3g.subs({Ac: sp.Rational(2, 3), Bc: sp.Rational(1, 3)})))
+
+# ===========================================================================
 # 10. Projected soliton reduced model and Hamiltonian
 # ===========================================================================
 Ssym, uu, Delta = sp.symbols('S u_ratio Delta', real=True)
