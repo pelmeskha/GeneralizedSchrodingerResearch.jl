@@ -1,0 +1,291 @@
+\section{Exact solutions in the conservative limit}
+\label{sec:analytical}
+
+In this section we set $g=0$ and $\sigma=+1$, i.e.\ we work with the conservative model
+\begin{equation}
+\label{eq:scalar}
+\frac{\partial u}{\partial z} = \frac{i\Delta\beta}{2}u - \delta\frac{\partial u}{\partial t} - \frac{i\beta_2}{2}\frac{\partial^2 u}{\partial t^2} + i\gamma|u|^2u
+\end{equation}
+for the scalar case $v=0$, and with the full system \eqref{eq:model} for the vector case. All results of this section were checked symbolically with SymPy (Appendix~\ref{app:checks}).
+
+\subsection{Traveling-wave reduction}
+\label{sec:tw}
+
+We look for a traveling-wave solution of \eqref{eq:scalar} in the form
+\begin{equation}
+\label{eq:tw-ansatz}
+u(z,t)=y(w)\,e^{i(kz-\omega t)},\qquad w=z-c_0t,
+\end{equation}
+where $y$ is real, and $k$, $\omega$ and $c_0>0$ are real constants. The derivatives are
+\begin{equation}
+\label{eq:derivs}
+\begin{cases}
+u_z = \left(y_w+iky\right)e^{i(kz-\omega t)},\\
+u_t = \left(-c_0y_w-i\omega y\right)e^{i(kz-\omega t)},\\
+u_{tt} = \left(c_0^2y_{ww}+2i\omega c_0y_w-\omega^2y\right)e^{i(kz-\omega t)}.
+\end{cases}
+\end{equation}
+Substituting \eqref{eq:tw-ansatz}--\eqref{eq:derivs} into \eqref{eq:scalar} and multiplying by $e^{-i(kz-\omega t)}$ gives
+\begin{equation}
+\label{eq:tw-res}
+\begin{split}
+&\left[\frac{c_0^2g}{2\Omega_g^2}-i\frac{\beta_2c_0^2}{2}\right]y_{ww}
++\left[\delta c_0-1+\beta_2\omega c_0+i\frac{g\omega c_0}{\Omega_g^2}\right]y_w\\
+&\quad+\left[\frac{g}{2}\left(1-\frac{\omega^2}{\Omega_g^2}\right)+i\left(\frac{\Delta\beta}{2}+\delta\omega+\frac{\beta_2\omega^2}{2}-k\right)\right]y
++i\gamma y^3=0,
+\end{split}
+\end{equation}
+where we temporarily keep $g$ to display the general structure. Separating the real and imaginary parts for real $y$ yields the over-determined system
+\begin{equation}
+\label{eq:realimag}
+\begin{cases}
+\displaystyle
+\left(\frac{c_0^2g}{2\Omega_g^2}\right)y_{ww}+\left(\delta c_0-1+\beta_2\omega c_0\right)y_w+\frac{g}{2}\left(1-\frac{\omega^2}{\Omega_g^2}\right)y=0,\\[6pt]
+\displaystyle
+-\frac{\beta_2c_0^2}{2}y_{ww}+\frac{g\omega c_0}{\Omega_g^2}y_w+\left(\frac{\Delta\beta}{2}+\delta\omega+\frac{\beta_2\omega^2}{2}-k\right)y+\gamma y^3=0.
+\end{cases}
+\end{equation}
+In the conservative limit $g=0$ the first equation is satisfied identically provided
+\begin{equation}
+\label{eq:g0}
+\delta=\frac{1-\beta_2c_0\omega}{c_0},
+\end{equation}
+and the second equation becomes
+\begin{equation}
+\label{eq:ode}
+y_{ww}+\xi_1 y+\xi_2 y^3=0,
+\end{equation}
+with
+\begin{equation}
+\label{eq:xi}
+\xi_1=\frac{\beta_2\omega^2-2\omega/c_0+2k-\Delta\beta}{\beta_2c_0^2},\qquad
+\xi_2=-\frac{2\gamma}{\beta_2c_0^2}.
+\end{equation}
+Multiplying \eqref{eq:ode} by $y_w$ and integrating once gives the first integral
+\begin{equation}
+\label{eq:firstint}
+\frac{1}{2}y_w^2+\frac{\xi_1}{2}y^2+\frac{\xi_2}{4}y^4=I_1,
+\end{equation}
+where $I_1$ is an integration constant. Equation \eqref{eq:ode} is a one-dimensional conservative oscillator; its solutions are classified by the signs of $\xi_1$, $\xi_2$ and by $I_1$. We consider the three cases relevant to the fibre model: dark, elliptic and bright.
+
+\begin{remark}
+The assumption that $y$ is real is essential for the separation of \eqref{eq:tw-res} into the real and imaginary parts \eqref{eq:realimag}. For complex envelopes the phase is not constant across the pulse and the reduction does not apply; this is the reason why the Ginzburg--Landau dissipative solitons, which are chirped, lie outside the ansatz considered here \cite{AkhmedievAnkiewicz1997,GreluAkhmediev2012}.
+\end{remark}
+
+\subsection{Dark soliton}
+\label{sec:tanh}
+
+We apply the Kudryashov method \cite{Kudryashov2012,Kudryashov2010} to \eqref{eq:ode}. Setting $Y=y^2$ transforms \eqref{eq:firstint} into
+\begin{equation}
+\label{eq:Yeq}
+Y_w^2+2\xi_2Y^3+4\xi_1Y^2-8I_1Y=0.
+\end{equation}
+The pole-order analysis gives a second-order pole, so we look for
+\begin{equation}
+\label{eq:kud-ansatz}
+Y(w)=M_0+M_1Q(w)+M_2Q^2(w),
+\end{equation}
+where $Q(w)$ solves the Riccati equation $Q_w=\mu(Q^2-Q)$, i.e.
+\begin{equation}
+\label{eq:Q}
+Q(w)=\frac{1}{1+e^{\mu(w-w_0)}}.
+\end{equation}
+Substituting \eqref{eq:kud-ansatz}--\eqref{eq:Q} into \eqref{eq:Yeq} and equating the coefficients of $Q^0,\dots,Q^6$ to zero yields
+\begin{equation}
+\label{eq:tanh-cond}
+M_0=\frac{8I_1}{\mu^2},\quad M_1=-\frac{32I_1}{\mu^2},\quad M_2=\frac{32I_1}{\mu^2},\quad
+\xi_1=\frac{\mu^2}{2},\quad \xi_2=-\frac{\mu^4}{16I_1}.
+\end{equation}
+Since $Y=y^2$, this gives $y(w)=\frac{2\sqrt{2I_1}}{|\mu|}\tanh\bigl(\frac{\mu(w-w_0)}{2}\bigr)$ and the exact dark soliton
+\begin{equation}
+\label{eq:tanh}
+u(z,t)=\frac{2\sqrt{2I_1}}{|\mu|}\tanh\!\left(\frac{\mu\left(z-c_0t-w_0\right)}{2}\right)e^{i(kz-\omega t)}.
+\end{equation}
+The conditions \eqref{eq:tanh-cond} require $\xi_1>0$ and $\xi_2<0$, i.e.\ $\beta_2\gamma>0$; for a fibre with $\beta_2>0$ this means a focusing nonlinearity $\gamma>0$. The profile $|u(0,t)|$ is shown in Fig.~\ref{fig:sol-scalar}(a). The parameter values used for all figures of this section are listed in Table~\ref{tab:params}.
+
+\subsection{Periodic elliptic solution}
+\label{sec:sn}
+
+A second solution of \eqref{eq:ode} is expressed through the Jacobi elliptic sine. Let $\mathrm{sn}(\cdot|m)$ denote the Jacobi sine amplitude with parameter $m\in(0,1)$. It satisfies
+\begin{equation}
+\label{eq:sn-id}
+\mathrm{sn}'^2=(1-\mathrm{sn}^2)(1-m\,\mathrm{sn}^2),\qquad
+\mathrm{sn}''=-(1+m)\,\mathrm{sn}+2m\,\mathrm{sn}^3,
+\end{equation}
+where the prime denotes the derivative with respect to the argument. The first identity follows from the definition of $\mathrm{sn}$ as the inverse of the incomplete elliptic integral of the first kind,
+\begin{equation}
+\label{eq:sn-def}
+u=\int_0^{\mathrm{sn}(u|m)}\frac{ds}{\sqrt{(1-s^2)(1-ms^2)}},
+\end{equation}
+and the second by differentiating the first once more. We look for
+\begin{equation}
+\label{eq:sn-ansatz}
+y(w)=A\,\mathrm{sn}\left(\kappa(w-w_0)\,|\,m\right).
+\end{equation}
+Substituting \eqref{eq:sn-ansatz} and \eqref{eq:sn-id} into \eqref{eq:ode} and collecting the coefficients of $\mathrm{sn}$ and $\mathrm{sn}^3$ gives
+\begin{equation}
+\label{eq:sn-cond}
+\kappa^2=\frac{\xi_1}{1+m},\qquad A^2=\frac{2m\,\xi_1}{(1+m)\,|\xi_2|},
+\end{equation}
+which requires $\xi_1>0$ and $\xi_2<0$ again. The period of $\mathrm{sn}(\kappa w|m)$ in $w$ is $4K(m)/\kappa$, where $K(m)$ is the complete elliptic integral of the first kind. For a time window of length $L_t$ the solution is periodic in $t$ if
+\begin{equation}
+\label{eq:period}
+\frac{4K(m)}{\kappa}=c_0L_t.
+\end{equation}
+Since $\kappa$ depends on $m$ through \eqref{eq:sn-cond}, Eq.~\eqref{eq:period} determines $m$. The left-hand side equals $2\pi/\sqrt{\xi_1}$ at $m=0$ and diverges as $m\to1$, so a periodic solution exists for $c_0L_t>2\pi/\sqrt{\xi_1}$. The exact solution of the PDE is
+\begin{equation}
+\label{eq:sn-sol}
+u(z,t)=A\,\mathrm{sn}\left(\kappa\left(z-c_0t-w_0\right)|m\right)e^{i(kz-\omega t)}.
+\end{equation}
+For large $c_0L_t$ the complementary modulus $k'=\sqrt{1-m}$ is very small, so $m$ is computed from a bisection in $\log k'$ and $\mathrm{sn}$ is evaluated with the arithmetic--geometric mean algorithm \cite{Ablowitz2004}; this avoids loss of precision in $1-m$. The zeros of $\mathrm{sn}$ are located at $w=w_0$ and $w=w_0+2K(m)/\kappa$; each zero is a dark soliton with a $\pi$ phase jump, and neighbouring zeros have opposite polarity. In the limit $m\to1$ one has $\mathrm{sn}\to\tanh$, $\kappa\to\sqrt{\xi_1/2}$ and $A\to\sqrt{\xi_1/|\xi_2|}$; with the tanh parameters \eqref{eq:tanh-cond} this gives $\kappa=\mu/2$ and $A=2\sqrt{2I_1}/|\mu|$, recovering \eqref{eq:tanh}. The profile is shown in Fig.~\ref{fig:sol-scalar}(b).
+
+\subsection{Bright soliton}
+\label{sec:bright}
+
+For a bright soliton we use
+\begin{equation}
+\label{eq:bright-ansatz}
+y(w)=A\,\mathrm{sech}\left(\eta(w-w_0)\right),\qquad A,\eta>0.
+\end{equation}
+Since $y_{ww}=\eta^2(y-2y^3/A^2)$, substitution into \eqref{eq:ode} gives
+\begin{equation}
+\label{eq:bright-cond}
+\eta^2=-\xi_1,\qquad A^2=-\frac{2\xi_1}{\xi_2}=\frac{2\eta^2}{\xi_2}.
+\end{equation}
+The conditions $\eta^2>0$ and $A^2>0$ require $\xi_1<0$ and $\xi_2>0$, i.e.\ $\beta_2\gamma<0$; for $\beta_2>0$ this means $\gamma<0$. The exact solution is
+\begin{equation}
+\label{eq:bright-sol}
+u(z,t)=A\,\mathrm{sech}\left(\eta\left(z-c_0t-w_0\right)\right)e^{i(kz-\omega t)}.
+\end{equation}
+Its profile is shown in Fig.~\ref{fig:sol-scalar}(c).
+
+\subsection{Vector bright solitons}
+\label{sec:vector}
+
+We now consider the full two-component system \eqref{eq:model} with $g=0$ and assume that both components share the same carrier and a constant relative phase $\psi_0$:
+\begin{equation}
+\label{eq:vec-ansatz}
+u(z,t)=Y(w)\,e^{i(kz-\omega t)},\qquad
+v(z,t)=Q(w)\,e^{i(kz-\omega t+\psi_0)},\qquad w=z-c_0t,
+\end{equation}
+with real $Y$ and $Q$. Substituting \eqref{eq:vec-ansatz} into \eqref{eq:model} gives
+\begin{equation}
+\label{eq:vec-res}
+\begin{cases}
+a_2Y''+a_1Y'+a_0Y+i\gamma\left[\left(Y^2+\frac{2}{3}Q^2\right)Y+\frac{1}{3}e^{2i\psi_0}Q^2Y\right]=0,\\[4pt]
+a_2Q''+a_1Q'+a_0Q+i\gamma\left[\left(Q^2+\frac{2}{3}Y^2\right)Q+\frac{1}{3}e^{-2i\psi_0}Y^2Q\right]=0,
+\end{cases}
+\end{equation}
+where primes denote derivatives with respect to $w$ and
+\begin{equation}
+\label{eq:vec-coeff}
+\begin{cases}
+\displaystyle a_2=-\frac{i\beta_2c_0^2}{2}+\frac{gc_0^2}{2\Omega_g^2},\\[4pt]
+\displaystyle a_1=\delta c_0+\beta_2\omega c_0-1+\frac{ig\omega c_0}{\Omega_g^2},\\[4pt]
+\displaystyle a_0=\frac{i\Delta\beta}{2}+\frac{g}{2}+i\delta\omega+\frac{i\beta_2\omega^2}{2}-\frac{g\omega^2}{2\Omega_g^2}-ik.
+\end{cases}
+\end{equation}
+We use the sech-type ansatz
+\begin{equation}
+\label{eq:vec-sech}
+S=\mathrm{sech}(\eta w),\qquad T=\tanh(\eta w),\qquad Y=AS,\qquad Q=BS,
+\end{equation}
+with real $A,B$ and $\eta>0$. Using $S'=-\eta ST$, $S''=\eta^2(S-2S^3)$ and $T^2=1-S^2$, the equations split into the monomials $ST$, $S$ and $S^3$:
+\begin{equation}
+\label{eq:vec-mono}
+\begin{cases}
+ST: & a_1=0,\\
+S: & a_2\eta^2+a_0=0,\\
+S^3: & -2a_2\eta^2A+i\gamma\left[\left(A^2+\frac{2}{3}B^2\right)A+\frac{1}{3}e^{2i\psi_0}B^2A\right]=0,\\
+S^3: & -2a_2\eta^2B+i\gamma\left[\left(B^2+\frac{2}{3}A^2\right)B+\frac{1}{3}e^{-2i\psi_0}A^2B\right]=0.
+\end{cases}
+\end{equation}
+
+\paragraph{No-go theorem for dissipative sech solutions}
+\begin{theorem}
+\label{thm:nogo}
+Let $g\neq0$, $\Omega_g\neq0$, $c_0\neq0$, and let $\eta\neq0$ be real. Then the ansatz \eqref{eq:vec-sech} has no nontrivial solution of \eqref{eq:vec-res}. Equivalently, every sech-type solution of this form has $g=0$.
+\end{theorem}
+\begin{proof}
+Assume $(A,B)\neq(0,0)$. The $ST$ condition in \eqref{eq:vec-mono} requires $a_1=0$. Its imaginary part is $g\omega c_0/\Omega_g^2=0$; since $g\neq0$ and $c_0\neq0$, this gives $\omega=0$. The real part then gives $\delta=1/c_0$. Taking a nonzero amplitude, say $A\neq0$, the $S$ condition gives $a_2\eta^2+a_0=0$. With $\omega=0$ we have $\mathrm{Re}\,a_2=gc_0^2/(2\Omega_g^2)$ and $\mathrm{Re}\,a_0=g/2$; since $\eta^2$ is real,
+\begin{equation}
+\label{eq:nogo}
+0=\mathrm{Re}\left(a_2\eta^2+a_0\right)=\frac{g}{2}\left(1+\frac{c_0^2\eta^2}{\Omega_g^2}\right)=\frac{g\left(\Omega_g^2+c_0^2\eta^2\right)}{2\Omega_g^2}.
+\end{equation}
+The bracket is strictly positive, so $g=0$, in contradiction with $g\neq0$.
+\end{proof}
+
+Theorem~\ref{thm:nogo} applies to unchirped, common-carrier sech pulses. Chirped dissipative solitons of the form $\mathrm{sech}^{1+i\alpha}$ are known in the complex Ginzburg--Landau equation \cite{AkhmedievAnkiewicz1997,GreluAkhmediev2012} and fall outside the ansatz \eqref{eq:vec-sech}.
+
+\paragraph{Conservative vector families}
+For $g=0$, the $ST$ condition gives $\delta=(1-\beta_2c_0\omega)/c_0$ and the $S$ condition gives $\eta^2=-\xi_1$, with $\xi_1$ from \eqref{eq:xi}. With $A,B$ real, the $S^3$ conditions become
+\begin{equation}
+\label{eq:vec-S3}
+\begin{cases}
+\displaystyle \gamma\left(A^2+\frac{2+e^{2i\psi_0}}{3}B^2\right)=\beta_2c_0^2\xi_1,\\[4pt]
+\displaystyle \gamma\left(B^2+\frac{2+e^{-2i\psi_0}}{3}A^2\right)=\beta_2c_0^2\xi_1.
+\end{cases}
+\end{equation}
+The right-hand sides are real, so the imaginary parts vanish:
+\begin{equation}
+\label{eq:vec-phase}
+\frac{\gamma}{3}B^2\sin2\psi_0=0\quad\Longrightarrow\quad \psi_0=\frac{n\pi}{2},\quad n\in\mathbb{Z}.
+\end{equation}
+Two families remain. For $\psi_0=0$ or $\pi$ (linear polarization),
+\begin{equation}
+\label{eq:vec-linear}
+\begin{aligned}
+u&=\sqrt{\frac{\beta_2c_0^2\xi_1}{\gamma}}\cos\theta\;\mathrm{sech}(\eta w)e^{i(kz-\omega t)},\\
+v&=\sqrt{\frac{\beta_2c_0^2\xi_1}{\gamma}}\sin\theta\;\mathrm{sech}(\eta w)e^{i(kz-\omega t+\psi_0)},
+\end{aligned}
+\end{equation}
+with $\psi_0=\pi n$ and a free angle $\theta$. For $\psi_0=\pm\pi/2$ (circular polarization),
+\begin{equation}
+\label{eq:vec-circ}
+\begin{aligned}
+u&=\sqrt{\frac{3\beta_2c_0^2\xi_1}{4\gamma}}\;\mathrm{sech}(\eta w)e^{i(kz-\omega t)},\\
+v&=\sqrt{\frac{3\beta_2c_0^2\xi_1}{4\gamma}}\;\mathrm{sech}(\eta w)e^{i(kz-\omega t+\psi_0)},
+\end{aligned}
+\end{equation}
+with $\psi_0=\pi/2+\pi n$. Both families require
+\begin{equation}
+\label{eq:vec-exist}
+\xi_1<0,\qquad \beta_2\gamma<0.
+\end{equation}
+In the linear family the angle $\theta$ is free because for real, in-phase components the bracket in \eqref{eq:vec-mono} reduces to $\gamma(A^2+B^2)A$; for complex components this rotational invariance is absent. In the circular family both components have equal amplitudes and are in quadrature.
+
+The two families are illustrated in Fig.~\ref{fig:sol-vector}. We note that the system \eqref{eq:model} with the coefficients $1,2/3,1/3$ is not the integrable Manakov case (which has $1,1,1$) \cite{Manakov1974,Ablowitz2004,Yang1997}; the vector solitons \eqref{eq:vec-linear}--\eqref{eq:vec-circ} are therefore isolated solutions of a non-integrable system and their interactions are inelastic. In particular, the existence of the common-carrier families relies on the linear parts of the two equations being identical, i.e.\ on $\sigma=+1$; for the standard opposite-sign birefringence ($\sigma=-1$) the ansatz \eqref{eq:vec-ansatz} fails, as discussed in Sec.~\ref{sec:birefringence}.
+
+\begin{table}[H]
+\centering
+\caption{Parameters of the exact solutions shown in Figs.~\ref{fig:sol-scalar} and \ref{fig:sol-vector}. All rows have $c_0=1.4$; the walk-off parameter follows from $\delta=(1-\beta_2c_0\omega)/c_0$. The model parameters are dimensionless in the units of the model.}
+\label{tab:params}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l c c c c c c l}
+\toprule
+Solution & $k$ & $\omega$ & $\beta_2$ & $\Omega_g$ & $\Delta\beta$ & $\gamma$ & shape parameters\\
+\midrule
+tanh & 13 & 0 & 0.027 & 66 & 25.975 & 0.01464 & $\mu=0.97$, $I_1=0.1$, $A=0.922$\\
+$\mathrm{sn}$ & 13 & 0 & 0.027 & 66 & 25.975 & 0.01464 & $A=0.918$, $\kappa=0.487$, $m=0.982$\\
+bright & 13 & 5 & 0.025 & 10 & 25 & $-0.014$ & $\eta=10.61$, $A=19.85$\\
+vector, linear & 13.52 & 1.5 & 0.027 & 66 & 25 & $-0.07$ & $\eta=0.892$, $A=0.717$, $B=0.297$, $\theta=\pi/8$\\
+vector, circular & 13.52 & 1.5 & 0.027 & 66 & 25 & $-0.07$ & $\eta=0.892$, $A=B=0.672$, $\psi_0=\pi/2$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sol_scalar.png}
+\caption{Scalar exact solutions of \eqref{eq:scalar}: (a) dark tanh soliton \eqref{eq:tanh}, (b) periodic Jacobi $\mathrm{sn}$ solution \eqref{eq:sn-sol} with the period fixed by the window condition \eqref{eq:period}, and (c) bright sech soliton \eqref{eq:bright-sol}. Profiles are shown at $z=0$ with the parameters of Table~\ref{tab:params}; the window in (c) is narrowed to resolve the bright pulse.}
+\label{fig:sol-scalar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sol_vector.png}
+\caption{Vector bright solitons of \eqref{eq:model} at $z=0$ (parameters in Table~\ref{tab:params}): (a) envelopes of the linear-polarization family \eqref{eq:vec-linear} with $\theta=\pi/8$; (b) envelopes of the circular-polarization family \eqref{eq:vec-circ} with $\psi_0=\pi/2$ (the $|v|$ curve is dashed because $|u|=|v|$); (c) polarization ellipse $(\mathrm{Re}\,u,\mathrm{Re}\,v)$ of the linear family; (d) polarization ellipse of the circular family.}
+\label{fig:sol-vector}
+\end{figure}

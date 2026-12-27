@@ -1,0 +1,55 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\journal{Chaos, Solitons and Fractals}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Vector solitons of coupled Ginzburg--Landau equations: exact solutions, validated numerical schemes, and coherent polarization dynamics}
+
+\author{Viktor Medvedev}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{keyword}
+coupled Ginzburg--Landau equations \sep vector solitons \sep polarization dynamics \sep energy exchange \sep split-step Fourier method \sep fiber lasers
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_model}
+\input{sections/03_analytical}
+\input{sections/04_numerical}
+\input{sections/05_polarization}
+\input{sections/06_conclusions}
+
+\appendix
+\input{sections/A_symbolic_checks}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

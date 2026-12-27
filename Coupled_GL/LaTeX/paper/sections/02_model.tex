@@ -1,0 +1,78 @@
+\section{Model and conservative limit}
+\label{sec:model}
+
+\subsection{Coupled Ginzburg--Landau equations}
+
+Pulse propagation in an erbium-doped fibre is described by the coupled Ginzburg--Landau equations for the slowly varying envelopes $u(z,t)$ and $v(z,t)$ of the two orthogonal polarizations \cite{Agrawal2013,Ma2026}:
+\begin{equation}
+\label{eq:model}
+\begin{aligned}
+\frac{\partial u}{\partial z} &= \frac{i\Delta\beta}{2}u - \delta\frac{\partial u}{\partial t} - \frac{i\beta_2}{2}\frac{\partial^2 u}{\partial t^2} + \frac{g}{2}u + \frac{g}{2\Omega_g^2}\frac{\partial^2 u}{\partial t^2}\\
+&\quad + i\gamma\left(\left|u\right|^2+\frac{2}{3}\left|v\right|^2\right)u + \frac{i\gamma}{3}v^2u^*,\\
+\frac{\partial v}{\partial z} &= \frac{i\Delta\beta}{2}v - \delta\frac{\partial v}{\partial t} - \frac{i\beta_2}{2}\frac{\partial^2 v}{\partial t^2} + \frac{g}{2}v + \frac{g}{2\Omega_g^2}\frac{\partial^2 v}{\partial t^2}\\
+&\quad + i\gamma\left(\left|v\right|^2+\frac{2}{3}\left|u\right|^2\right)v + \frac{i\gamma}{3}u^2v^*,
+\end{aligned}
+\end{equation}
+where $z$ is the propagation distance and $t$ is the retarded time. The terms with $\Delta\beta$ and $\delta$ describe the wave-number difference and the group-velocity mismatch (walk-off) between the two polarizations, $\beta_2$ is the group-velocity dispersion, $g$ is the gain and $\Omega_g$ is the gain bandwidth. The nonlinear terms are fixed by the isotropic Kerr tensor of silica: the self-phase and cross-phase coefficients have the ratio $1:2/3$, and the coherent four-wave-mixing (FWM) term has the coefficient $1/3$ \cite{Menyuk1987a,Menyuk1987b,Agrawal2013}. Equation~\eqref{eq:model} is the model used in Ref.~\cite{Ma2026} (with a typographical error in the cross-phase term of the second equation, where $u$ appears instead of $v$).
+
+The system \eqref{eq:model} has a useful symmetry under the sign of the birefringence term in the second component. In the standard birefringent model the two components accumulate opposite linear phases, so that the $v$ equation carries $-i\Delta\beta v/2$ \cite{Menyuk1987a,Menyuk1987b,Agrawal2013}. To discuss both conventions we introduce a sign parameter $\sigma=\pm1$ and write
+\begin{equation}
+\label{eq:model-sigma}
+\frac{\partial v}{\partial z} = \frac{i\sigma\Delta\beta}{2}v + \cdots,
+\end{equation}
+where the ellipsis denotes the remaining terms of the second equation of \eqref{eq:model}. The case $\sigma=+1$ is exactly Eq.~\eqref{eq:model} (the convention of Ref.~\cite{Ma2026}); $\sigma=-1$ is the standard opposite-sign birefringent pair. We will see in Sec.~\ref{sec:birefringence} that the two cases are qualitatively different for the coherent polarization dynamics.
+
+\subsection{Conservative limit and gauge transformations}
+
+The exact solutions derived below belong to the conservative limit $g=0$. In this limit the total energy
+\begin{equation}
+\label{eq:energy}
+\begin{gathered}
+E(z)=E_u(z)+E_v(z),\\
+E_u(z)=\int |u(z,t)|^2\,dt,\qquad E_v(z)=\int |v(z,t)|^2\,dt,
+\end{gathered}
+\end{equation}
+is conserved for periodic or decaying boundary conditions. Indeed, for $g=0$ the linear operator
+\begin{equation}
+\label{eq:linear}
+\hat L = \frac{i\Delta\beta}{2} - \delta\frac{\partial}{\partial t} - \frac{i\beta_2}{2}\frac{\partial^2}{\partial t^2}
+\end{equation}
+satisfies $\int u^*\hat L u\,dt \in i\mathbb{R}$ for either component, while the nonlinear terms conserve $E$ because they multiply $u$ by a purely imaginary expression. The individual energies $E_u$ and $E_v$ are conserved by $\hat L$ but can be exchanged by the FWM term, as discussed in Sec.~\ref{sec:polarization}.
+
+For $\sigma=+1$, the common phase $e^{i\Delta\beta z/2}$ is a pure gauge: the substitution
+\begin{equation}
+\label{eq:gauge-db}
+(u,v)\mapsto e^{i\Delta\beta z/2}(u,v)
+\end{equation}
+removes the $\Delta\beta$ terms from both equations. The walk-off term is likewise removed by the Galilean shift $t\mapsto t+\delta z$ (or, equivalently, by going to a frame moving with the pulse). Thus, for $\sigma=+1$, the linear part of \eqref{eq:model} is diagonal and identical for $u$ and $v$; the birefringence parameter $\Delta\beta$ does not produce a relative linear phase between the polarizations. For $\sigma=-1$ the transformation \eqref{eq:gauge-db} leaves a residual $-i\Delta\beta v$, i.e.\ a genuine linear birefringence of the pair.
+
+\subsection{Notation}
+
+We write the linear and nonlinear parts of \eqref{eq:model} as
+\begin{equation}
+\label{eq:LN}
+\frac{\partial}{\partial z}\begin{pmatrix}u\\v\end{pmatrix}
+= \bigl(\hat L + \hat N\bigr)\begin{pmatrix}u\\v\end{pmatrix},
+\end{equation}
+with
+\begin{equation}
+\label{eq:N}
+\hat N\begin{pmatrix}u\\v\end{pmatrix}
+= i\gamma\begin{pmatrix}
+\bigl(|u|^2+\tfrac{2}{3}|v|^2\bigr)u + \tfrac{1}{3}v^2u^*\\[3pt]
+\bigl(|v|^2+\tfrac{2}{3}|u|^2\bigr)v + \tfrac{1}{3}u^2v^*
+\end{pmatrix}.
+\end{equation}
+In the conservative limit $\hat L$ is a scalar operator acting identically on $u$ and $v$ (for $\sigma=+1$), and $\hat N$ is the only source of coupling between the two components.
+
+Throughout the paper we use the following Stokes parameters for the two-component field:
+\begin{equation}
+\label{eq:stokes-def}
+S_0=|u|^2+|v|^2,\qquad S_1=|u|^2-|v|^2,\qquad S_2=2\,\mathrm{Re}(u^*v),\qquad S_3=2\,\mathrm{Im}(u^*v),
+\end{equation}
+with the normalized vector $n_i=S_i/S_0$ on the Poincar\'e sphere \cite{BornWolf1999}. The corresponding global quantities are
+\begin{equation}
+\label{eq:global-stokes}
+G_i(z)=\int S_i(z,t)\,dt,\qquad n_i(z)=\frac{G_i(z)}{G_0(z)}.
+\end{equation}
+The degree of polarization is $\mathcal{P}=\sqrt{G_1^2+G_2^2+G_3^2}/G_0\le1$; it equals one when the two components are proportional pointwise in $t$.

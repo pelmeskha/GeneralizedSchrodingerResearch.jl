@@ -1,0 +1,166 @@
+\section{Numerical schemes and validation}
+\label{sec:numerical}
+
+For numerical integration we rewrite \eqref{eq:model} as
+\begin{equation}
+\label{eq:evolution}
+\frac{\partial}{\partial z}\begin{pmatrix}u\\v\end{pmatrix}
+=\bigl(\hat L+\hat N\bigr)\begin{pmatrix}u\\v\end{pmatrix},
+\end{equation}
+with $\hat N$ given by \eqref{eq:N} and $\hat L$ given by \eqref{eq:linear}; in the general case the linear operator acts on $u$ with $\Delta\beta$ and on $v$ with $\Delta\beta_v$ (where $\Delta\beta_v=\sigma\Delta\beta$ for the birefringence sign convention of Sec.~\ref{sec:model}). We describe two complementary schemes, following the standard split-step \cite{HardinTappert1973,WeidemanHerbst1986,Agrawal2013} and finite-difference \cite{LeVeque2007} methodology.
+
+\subsection{Split-step Fourier method}
+\label{sec:fourier}
+
+The Fourier method assumes periodic boundary conditions on a window $t\in[-L_t/2,L_t/2]$ sampled by $N_T$ equally spaced points, $\Delta t=L_t/N_T$ (the right endpoint is excluded). In the Fourier domain, with the convention $\partial_t\leftrightarrow i\omega_f$, the linear operator becomes the multiplicative symbol
+\begin{equation}
+\label{eq:symbol}
+\widetilde L(\omega_f)=\frac{g}{2}-\frac{g}{2\Omega_g^2}\omega_f^2
++i\left(\frac{\Delta\beta}{2}-\delta\omega_f+\frac{\beta_2}{2}\omega_f^2\right)
+\end{equation}
+for $u$ (replace $\Delta\beta$ by $\Delta\beta_v$ for $v$). The carrier $e^{-i\omega t}$ of the traveling-wave ansatz then sits at $\omega_f=-\omega$, which should not be confused with the carrier frequency $\omega$.
+
+We use the symmetric Strang splitting \cite{Strang1968}
+\begin{equation}
+\label{eq:strang}
+\begin{pmatrix}u\\v\end{pmatrix}_{z+\Delta z}
+\approx e^{\frac{\Delta z}{2}\hat L}\,e^{\Delta z\hat N}\,e^{\frac{\Delta z}{2}\hat L}
+\begin{pmatrix}u\\v\end{pmatrix}_{z}.
+\end{equation}
+The linear half-steps are applied exactly in Fourier space by multiplying $\tilde u(\omega_f)$ and $\tilde v(\omega_f)$ by $\exp[\widetilde L(\omega_f)\Delta z/2]$ (with the appropriate $\Delta\beta$ or $\Delta\beta_v$). The nonlinear sub-step advances
+\begin{equation}
+\label{eq:nonlinear-ode}
+\frac{\partial}{\partial z}\begin{pmatrix}u\\v\end{pmatrix}=\hat N\begin{pmatrix}u\\v\end{pmatrix}
+\end{equation}
+over a full step $\Delta z$ by the classical fourth-order Runge--Kutta method at each grid point; higher-order interaction-picture variants \cite{Hult2007} can be used when a larger step in $z$ is required. One complete step consists of: (i) a linear half-step; (ii) the nonlinear full step; (iii) a second linear half-step. The linear part is diagonal in Fourier space and is treated exactly, so the splitting error is $O(\Delta z^2)$ and the nonlinear integration error is $O(\Delta z^4)$.
+
+\subsection{Finite-difference Crank--Nicolson method}
+\label{sec:fd}
+
+For problems with non-periodic boundaries (dark solitons, kinks) we use a second-order finite-difference scheme on the inclusive grid $t_j=t_{\min}+(j-1)\Delta t$, $j=1,\dots,N_T$, with both endpoints as nodes. The second derivative is approximated by the central difference
+\begin{equation}
+\label{eq:fd-second}
+(\partial_t^2 w)_j\approx\frac{w_{j+1}-2w_j+w_{j-1}}{\Delta t^2},
+\end{equation}
+and the first derivative by the central difference $(w_{j+1}-w_{j-1})/(2\Delta t)$. The linear half-step is advanced by Crank--Nicolson:
+\begin{equation}
+\label{eq:cn}
+\left(I-\frac{\Delta z}{4}A\right)w^{n+1}=\left(I+\frac{\Delta z}{4}A\right)w^n,
+\end{equation}
+where $A$ is the tridiagonal matrix of the discretized linear operator. For Neumann boundary conditions ($\partial_tu=\partial_tv=0$ at both ends) the ghost nodes are eliminated by mirror reflection, $w_0=w_2$ and $w_{N_T+1}=w_{N_T-1}$; for Dirichlet conditions one sets $u=v=0$ at the endpoints. The resulting linear systems are tridiagonal and are solved with a precomputed LU factorization. The scheme is second order in both $\Delta t$ and $\Delta z$, i.e.\ its error is $O(\Delta t^2)+O(\Delta z^2)$.
+
+\subsection{Convergence studies}
+\label{sec:convergence}
+
+We measure the error as the maximum over $t$ and over the propagation interval of $|u_{\mathrm{num}}-u_{\mathrm{an}}|$ normalized by $\max|u_{\mathrm{an}}|$ (in percent); the $z$ grid is sampled every $0.01$.
+
+\paragraph{Fourier method}
+Figure~\ref{fig:order}(a,b) and Table~\ref{tab:fourier} summarize the one-factor studies on the bright soliton and on the $\mathrm{sn}$ solution. Varying $\Delta z$ at fixed well-resolved $\Delta t$ gives a clean second-order decay with fitted slopes $2.00$ for both solutions, as expected from Strang splitting. Varying $\Delta t$ at fixed $\Delta z=10^{-4}$ (bright) or $\Delta z=2.5\times10^{-3}$ ($\mathrm{sn}$) shows a spectral drop: for the bright soliton the error decreases from $10.7\%$ at $\Delta t=0.04$ to the floor $1.2\times10^{-3}\%$ at $\Delta t=0.02$, and then remains constant; for $\mathrm{sn}$ it stays at the floor $4.3\times10^{-9}\%$ throughout. The Fourier method differentiates in $t$ spectrally \cite{Trefethen2000}, so for a smooth periodic function the error decays faster than any power of $N_T$ (exponentially for analytic functions, with a rate set by the analyticity strip); the large error at $\Delta t=0.04$ reflects an under-resolved pulse. A separate spectral analysis of the tail was not performed; the observed sharp drop followed by a plateau is the expected signature.
+
+The combined refinement $\Delta z=h^2$, $\Delta t=h$ gives an error $\propto h^4$, because the second-order error in $\Delta z$ becomes $h^4$ while the spectral error in $\Delta t$ is negligible. The measured slopes are $4.06$ (bright) and $3.99$ ($\mathrm{sn}$), see Fig.~\ref{fig:order}(d) and Table~\ref{tab:fourier}.
+
+\paragraph{Finite-difference method}
+For the finite-difference scheme we first use an exact linear eigenmode: with $\delta=0$ and $\gamma=0$ the operator has no first-derivative term and $u=e^{\lambda z}\cos(k\pi(t-t_{\min})/L)$ (Neumann) or $\sin(k\pi(t-t_{\min})/L)$ (Dirichlet) is an exact solution. Both boundary conditions give identical errors, with fitted orders $2.06$ in $\Delta z$ and $2.00$ in $\Delta t$ (Fig.~\ref{fig:order}(c), Table~\ref{tab:fd}). For the nonlinear soliton cases, the circular vector soliton on the open domain with Dirichlet boundaries gives order $2.01$ in $\Delta t$, and the tanh dark soliton with Neumann boundaries gives order $1.98$ in $\Delta t$ (Table~\ref{tab:fd}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{order_studies.png}
+\caption{Convergence studies. (a) Fourier method, error versus $\Delta z$ for the bright soliton (fixed $\Delta t=0.005$) and the $\mathrm{sn}$ solution (fixed $\Delta t=0.05$); both slopes are $2.00$. (b) Fourier method, error versus $\Delta t$ (fixed $\Delta z$): the bright soliton shows the spectral drop and floor; the $\mathrm{sn}$ error is at the floor throughout. (c) Finite-difference method on exact linear eigenmodes, error versus $\Delta z$ and $\Delta t$ (Dirichlet and Neumann coincide), slopes $2.06$ and $2.00$. (d) Combined refinement $\Delta z=h^2$, $\Delta t=h$ for the bright soliton and the $\mathrm{sn}$ solution, slopes $4.06$ and $3.99$.}
+\label{fig:order}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Fourier-method convergence data. Errors are maximum relative errors over the run, in percent. The grid column lists $N_T$ and $N_z$.}
+\label{tab:fourier}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l c l c}
+\toprule
+Series & varied step & fixed & grid $N_T\times N_z$ & errors (\%) & slope\\
+\midrule
+bright, $\Delta z$ & $0.02\to0.00125$ & $\Delta t=0.005$ & $4000\times(2501$--$40001)$ & $47.96,12.16,3.044,0.761,0.190$ & $2.00$\\
+bright, $\Delta t$ & $0.04\to0.005$ & $\Delta z=10^{-4}$ & $(500$--$4000)\times500001$ & $10.74,1.30\cdot10^{-3},1.22\cdot10^{-3},1.22\cdot10^{-3}$ & spectral\\
+$\mathrm{sn}$, $\Delta z$ & $0.04\to0.0025$ & $\Delta t=0.05$ & $400\times(1251$--$20001)$ & $1.07\cdot10^{-6},2.69\cdot10^{-7},6.72\cdot10^{-8},1.68\cdot10^{-8},4.23\cdot10^{-9}$ & $2.00$\\
+$\mathrm{sn}$, $\Delta t$ & $0.2\to0.025$ & $\Delta z=2.5\cdot10^{-3}$ & $(100$--$800)\times20001$ & $4.44,4.32,4.23,4.30$ ($\times10^{-9}$) & floor\\
+bright, $h$ & $0.02\to0.005$ & $\Delta z=h^2$, $\Delta t=h$ & $(1000$--$4000)\times(1.25\cdot10^5$--$2\cdot10^6)$ & $0.0195,1.22\cdot10^{-3},7.02\cdot10^{-5}$ & $4.06$\\
+$\mathrm{sn}$, $h$ & $0.2\to0.05$ & $\Delta z=h^2$, $\Delta t=h$ & $(100$--$400)\times(1251$--$20001)$ & $1.07\cdot10^{-6},6.72\cdot10^{-8},4.23\cdot10^{-9}$ & $3.99$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Finite-difference convergence data (errors in percent). The exact-mode studies give identical results for Dirichlet and Neumann boundaries.}
+\label{tab:fd}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l c l c}
+\toprule
+Case & varied step & fixed & grid $N_T\times N_z$ & errors (\%) & slope\\
+\midrule
+linear mode, $\Delta z$ & $0.08\to0.01$ & $\Delta t=0.0125$ & $801\times(13$--$101)$ & $1.01\cdot10^{-3},2.32\cdot10^{-4},5.74\cdot10^{-5},1.38\cdot10^{-5}$ & $2.06$\\
+linear mode, $\Delta t$ & $0.4\to0.025$ & $\Delta z=10^{-3}$ & $(26$--$401)\times1001$ & $2.26\cdot10^{-3},5.66\cdot10^{-4},1.42\cdot10^{-4},3.53\cdot10^{-5},8.79\cdot10^{-6}$ & $2.00$\\
+vector soliton, $\Delta t$ & $0.05\to0.0125$ & $\Delta z=5\cdot10^{-4}$ & $(1701$--$6801)\times100001$ & $15.33,3.66,0.944$ & $2.01$\\
+tanh, $\Delta t$ & $0.05\to0.0125$ & $\Delta z=2.5\cdot10^{-4}$ & $(1701$--$6801)\times200001$ & $0.636,0.160,0.0411$ & $1.98$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Validation against exact solutions}
+\label{sec:validation}
+
+Figures~\ref{fig:val-tanh}--\ref{fig:val-bright} show the numerical evolution of the three scalar exact solutions and the error over $z$. The tanh dark soliton is integrated with the finite-difference scheme and Neumann boundaries (the kink tends to $\pm A$ at the ends), on the window $t\in[-25,60]$ with $\Delta t=0.0125$ and $\Delta z=0.001$; the maximum relative error is about $0.06\%$ over $z\in[0,50]$. The $\mathrm{sn}$ solution and the bright soliton are integrated with the Fourier method on $t\in[-10,10]$ with $\Delta t=0.021$ and $\Delta z=0.0022$; their maximum relative errors are about $3.3\times10^{-9}\%$ and $1.3\times10^{-5}\%$, respectively. The two vector soliton families \eqref{eq:vec-linear}--\eqref{eq:vec-circ} were validated in the same way on $t\in[-10,10]$ with $N_T=952$, $\Delta z=0.0022$, giving a maximum relative error of $1.0\times10^{-3}\%$ for both families. These results confirm that the schemes reproduce the exact solutions over the full propagation range used in the polarization experiments below.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{tanh_heatmap.png}
+\subcaption{$|u(z,t)|$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{tanh_error.png}
+\subcaption{Maximum relative error over $t$ at each $z$.}
+\end{subfigure}
+\caption{Validation of the finite-difference scheme with Neumann boundaries on the tanh dark soliton \eqref{eq:tanh}. Parameters: $k=13$, $c_0=1.4$, $\mu=0.97$, $I_1=0.1$, $\omega=0$, $w_0=0$; $\beta_2=0.027$, $\Omega_g=66$, $\delta=0.714$, $\gamma=0.0146$, $g=0$, $\Delta\beta=25.98$; $t\in[-25,60]$, $\Delta t=0.0125$, $z\in[0,50]$, $\Delta z=0.001$.}
+\label{fig:val-tanh}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{sn_heatmap.png}
+\subcaption{$|u(z,t)|$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{sn_error.png}
+\subcaption{Maximum relative error over $t$ at each $z$.}
+\end{subfigure}
+\caption{Validation of the Fourier scheme on the periodic $\mathrm{sn}$ solution \eqref{eq:sn-sol}. Parameters: $k=13$, $c_0=1.4$, $\omega=0$, $w_0=0$; $\beta_2=0.027$, $\Omega_g=66$, $\delta=0.714$, $\gamma=0.0146$, $g=0$, $\Delta\beta=25.98$; $t\in[-10,10]$, $\Delta t=0.021$, $z\in[0,50]$, $\Delta z=0.0022$.}
+\label{fig:val-sn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{bright_heatmap.png}
+\subcaption{$|u(z,t)|$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{bright_error.png}
+\subcaption{Maximum relative error over $t$ at each $z$.}
+\end{subfigure}
+\caption{Validation of the Fourier scheme on the bright soliton \eqref{eq:bright-sol}. Parameters: $k=13$, $c_0=1.4$, $\omega=5$, $w_0=0$; $\beta_2=0.025$, $\Omega_g=10$, $\delta=0.589$, $\gamma=-0.014$, $g=0$, $\Delta\beta=25$; $t\in[-10,10]$, $\Delta t=0.021$, $z\in[0,50]$, $\Delta z=0.0022$.}
+\label{fig:val-bright}
+\end{figure}

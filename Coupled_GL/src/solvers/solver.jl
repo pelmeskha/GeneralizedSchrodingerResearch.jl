@@ -58,7 +58,8 @@ function solve_coupled_gl(
     show_progress = true,
     store = true,                # false: do not keep the full (N_T, N_z) fields
     store_every::Int = 1,        # keep every store_every-th z plane (returned z is subsampled to match)
-    on_step = nothing            # called as on_step(k, z[k], u, v) after every z step
+    on_step = nothing,           # called as on_step(k, z[k], u, v) after every z step
+    Δβ_v::Real = Δβ              # birefringence coefficient of the v component (Δβ_v = -Δβ gives the standard opposite-sign case)
 )
     check_solver_settings(method, bc, N_T, store_every)
 
@@ -78,7 +79,7 @@ function solve_coupled_gl(
         v[1] = v[end] = 0
     end
 
-    linear_half_step! = make_linear_half_step(method, bc, N_T, h, u, v, Δz, Δβ, δ, β2, g, Ω_g)
+    linear_half_step! = make_linear_half_step(method, bc, N_T, h, u, v, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g)
 
     U_out = store ? zeros(ComplexF64, N_T, length(stored)) : nothing
     V_out = store ? zeros(ComplexF64, N_T, length(stored)) : nothing
@@ -117,35 +118,38 @@ function solve_coupled_gl(
     return T, z_out, U_out, V_out
 end
 
-function make_linear_half_step(method, bc, N_T, h, u, v, Δz, Δβ, δ, β2, g, Ω_g)
+function make_linear_half_step(method, bc, N_T, h, u, v, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g)
     if method === :fourier
-        fourier_half_step(N_T, h, u, v, Δz, Δβ, δ, β2, g, Ω_g)
+        fourier_half_step(N_T, h, u, v, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g)
     else
-        fd_half_step(N_T, h, Δz, Δβ, δ, β2, g, Ω_g, bc)
+        fd_half_step(N_T, h, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g, bc)
     end
 end
 
-function fourier_half_step(N_T, h, u, v, Δz, Δβ, δ, β2, g, Ω_g)
+function fourier_half_step(N_T, h, u, v, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g)
     ω = 2π .* fftfreq(N_T, 1 / h)
-    D̃(ω_) = g/2 - g*ω_^2/(2*Ω_g^2) + 1im*(Δβ/2 - δ*ω_ + β2/2*ω_^2)
-    Lin_half = exp.(D̃.(ω) .* Δz/2)
+    D̃(ω_, Δβ_) = g/2 - g*ω_^2/(2*Ω_g^2) + 1im*(Δβ_/2 - δ*ω_ + β2/2*ω_^2)
+    Lin_half = (exp.(D̃.(ω, Δβ) .* Δz/2), exp.(D̃.(ω, Δβ_v) .* Δz/2))
     plans = ((plan_fft!(u), plan_ifft!(u)), (plan_fft!(v), plan_ifft!(v)))
     return function (w, i)
         P, Pinv = plans[i]
         mul!(w, P, w)
-        w .*= Lin_half
+        w .*= Lin_half[i]
         mul!(w, Pinv, w)
     end
 end
 
-function fd_half_step(N_T, h, Δz, Δβ, δ, β2, g, Ω_g, bc)
-    lower, diag, upper = fd_linear_bands(N_T, h, Δβ, δ, β2, g, Ω_g, bc)
+function fd_half_step(N_T, h, Δz, Δβ, Δβ_v, δ, β2, g, Ω_g, bc)
     τ = Δz / 4
-    A_minus = Tridiagonal(-τ .* lower, 1 .- τ .* diag, -τ .* upper)
-    A_plus  = Tridiagonal( τ .* lower, 1 .+ τ .* diag,  τ .* upper)
-    F_lin   = lu(A_minus)
-    buf     = Vector{ComplexF64}(undef, N_T)
-    return function (w, _)
+    buf = Vector{ComplexF64}(undef, N_T)
+    factors = map((Δβ_) -> begin
+        lower, diag, upper = fd_linear_bands(N_T, h, Δβ_, δ, β2, g, Ω_g, bc)
+        A_minus = Tridiagonal(-τ .* lower, 1 .- τ .* diag, -τ .* upper)
+        A_plus  = Tridiagonal( τ .* lower, 1 .+ τ .* diag,  τ .* upper)
+        (A_plus, lu(A_minus))
+    end, (Δβ, Δβ_v))
+    return function (w, i)
+        A_plus, F_lin = factors[i]
         mul!(buf, A_plus, w)
         ldiv!(w, F_lin, buf)
     end

@@ -1,0 +1,256 @@
+\section{Polarization dynamics and energy exchange}
+\label{sec:polarization}
+
+\subsection{Stokes parameters: local and global identities}
+\label{sec:stokes}
+
+We start from the conservative system ($g=0$, $\sigma=+1$). The Stokes parameters \eqref{eq:stokes-def} satisfy two exact statements.
+
+\begin{proposition}[Local nonlinear Stokes dynamics]
+\label{prop:local}
+Under the nonlinear terms $\hat N$ of \eqref{eq:N} alone, the Stokes parameters evolve according to
+\begin{equation}
+\label{eq:local-stokes}
+\frac{\partial S_1}{\partial z}=-\frac{2\gamma}{3}S_2S_3,\qquad
+\frac{\partial S_2}{\partial z}=\frac{2\gamma}{3}S_1S_3,\qquad
+\frac{\partial S_3}{\partial z}=0,\qquad
+\frac{\partial S_0}{\partial z}=0,
+\end{equation}
+where the derivatives are due to $\hat N$ only.
+\end{proposition}
+\begin{proof}
+Writing $u=r_ue^{i\varphi_u}$ and $v=r_ve^{i\varphi_v}$, the nonlinear terms give
+\begin{equation}
+\label{eq:amp-phase}
+\begin{cases}
+\partial_z r_u = -\dfrac{\gamma}{3}r_ur_v^2\sin2\Delta,\qquad
+\partial_z r_v = \dfrac{\gamma}{3}r_u^2r_v\sin2\Delta,\\[6pt]
+\partial_z \Delta = -\dfrac{2\gamma}{3}(r_u^2-r_v^2)\sin^2\Delta,
+\end{cases}
+\end{equation}
+with $\Delta=\varphi_v-\varphi_u$. Substituting \eqref{eq:amp-phase} into the definitions of $S_1$, $S_2$, $S_3$ and simplifying gives \eqref{eq:local-stokes}.
+\end{proof}
+
+Thus the nonlinearity rotates the pair $(S_1,S_2)$ about the $S_3$ axis with angular velocity $\frac{2\gamma}{3}S_3$, while $S_3$ is conserved pointwise. This is the conservative counterpart of nonlinear polarization rotation \cite{Maker1964,Winful1985,Boyd2020}: for a linearly polarized field ($S_3=0$) the rotation rate vanishes, while an elliptically polarized field rotates.
+
+\begin{proposition}[Global Stokes identities]
+\label{prop:global}
+Let $g=0$ and assume periodic or decaying boundary conditions in $t$. Then the global Stokes integrals $G_i=\int S_i\,dt$ satisfy
+\begin{equation}
+\label{eq:global-identities}
+\begin{aligned}
+\frac{dG_1}{dz}&=-\frac{2\gamma}{3}\int S_2S_3\,dt,\qquad
+\frac{dG_2}{dz}=\frac{2\gamma}{3}\int S_1S_3\,dt,\\
+\frac{dG_3}{dz}&=0,\qquad \frac{dG_0}{dz}=0.
+\end{aligned}
+\end{equation}
+In particular, the global circular component $G_3$ is exactly conserved.
+\end{proposition}
+\begin{proof}
+For $g=0$ the linear operator \eqref{eq:linear} satisfies $\hat L^\dagger=-\hat L^*$, where $\hat L^\dagger$ is the formal adjoint with respect to the $L^2$ inner product and $\hat L^*$ is the complex conjugate of the operator coefficients. Indeed, $\partial_t^\dagger=-\partial_t$ and $(\partial_t^2)^\dagger=\partial_t^2$, so $\hat L^\dagger=i\Delta\beta/2+\delta\partial_t-i\beta_2\partial_t^2/2=-\hat L^*$. Hence for any two solutions of the linear equation,
+\begin{equation}
+\label{eq:adjoint}
+\frac{d}{dz}\int u v^*\,dt=\int\left[(\hat Lu)v^*+u(\hat L^*v^*)\right]dt=\int u\left(\hat L^\dagger+\hat L^*\right)v^*\,dt=0.
+\end{equation}
+The same argument gives $\frac{d}{dz}\int|u|^2dt=\frac{d}{dz}\int|v|^2dt=0$ for the linear part. Therefore the linear terms contribute nothing to $dG_i/dz$, and the nonlinear contributions are given by Proposition~\ref{prop:local} integrated over $t$.
+\end{proof}
+
+\begin{remark}
+Because $G_3$ is conserved and $G_0=E$ is conserved, the normalized component $n_3=G_3/G_0$ is constant. The remaining pair $(G_1,G_2)$ can change only through the FWM coupling; if in addition the degree of polarization is one, the normalized Stokes vector moves on a circle of latitude $n_3=\mathrm{const}$ on the Poincar\'e sphere.
+\end{remark}
+
+\paragraph{Energy exchange}
+From \eqref{eq:energy} and \eqref{eq:model} one obtains the exact balance
+\begin{equation}
+\label{eq:exchange}
+\frac{dE_u}{dz}=-\frac{dE_v}{dz}
+=-\frac{2\gamma}{3}\int \mathrm{Im}\left(v^2u^{*2}\right)dt
+=-\frac{\gamma}{3}\int S_2S_3\,dt,
+\end{equation}
+which is the component form of \eqref{eq:global-identities}. Writing $u=|u|e^{i\varphi_u}$, $v=|v|e^{i\varphi_v}$, the integrand is $|u|^2|v|^2\sin2(\varphi_v-\varphi_u)$. Energy is therefore exchanged only when the relative phase is not a multiple of $\pi/2$; the exchange is maximal at $\Delta=\pi/4$ and vanishes for components in phase ($\Delta=0,\pi$) or in quadrature ($\Delta=\pm\pi/2$). In particular, all exact vector solitons \eqref{eq:vec-linear}--\eqref{eq:vec-circ} have $\sin2\psi_0=0$ and therefore carry no energy exchange: they are fixed points of the internal polarization dynamics.
+
+\subsection{Numerical illustration of the exchange}
+\label{sec:exchange-num}
+
+To excite the exchange we take as initial condition the exact bright soliton in $u$ and a small quadrature component in $v$:
+\begin{equation}
+\label{eq:exchange-ic}
+u(0,t)=A\,\mathrm{sech}(\eta t)\,e^{-i\omega t},\qquad v(0,t)=0.1\,e^{i\pi/4}u(0,t),
+\end{equation}
+with the bright-soliton parameters of Table~\ref{tab:params} ($\beta_2=0.025$, $\Omega_g=10$, $\Delta\beta=25$, $\gamma=-0.014$, $k=13$, $c_0=1.4$, $\omega=5$). The simulation is performed in the frame moving with the pulse, i.e.\ with $\delta\mapsto\delta-1/c_0$; the window is $t\in[-5,5]$ with $\Delta t=0.021$, and $z\in[0,50]$ with $\Delta z=0.0022$. At $z=0$ this gives $E_u=53.059$, $E_v=0.531$, $G_0=53.589$ and normalized Stokes components $n_1=0.980$, $n_2=n_3=0.140$.
+
+Figure~\ref{fig:energy-gamma} shows $E_u(z)$ and $E_v(z)$ for $\gamma=0$, $\gamma_{\mathrm{ref}}/2$, $\gamma_{\mathrm{ref}}$ and $2\gamma_{\mathrm{ref}}$ with $\gamma_{\mathrm{ref}}=-0.014$. For $\gamma=0$ the energies are constant, consistent with the conservation of the individual energies by the linear part. For $\gamma=\gamma_{\mathrm{ref}}$ the exchange is almost complete ($E_u$ varies between $0.27$ and $53.3$) and strictly periodic, with a period of about $19.2$ in $z$ (zero-crossing spacing $9.6$); for $2\gamma_{\mathrm{ref}}$ the oscillation is approximately twice as fast but the pulse starts to radiate at larger $z$. For $\gamma_{\mathrm{ref}}/2$ the initial pulse is far from the soliton balance at this nonlinearity and the exchange is slow and incomplete within the window. The corresponding two-component field evolution for $\gamma=\gamma_{\mathrm{ref}}$ is shown in Fig.~\ref{fig:fields}: the energy alternates between $u$ and $v$ while the total energy is conserved.
+
+Figure~\ref{fig:poincare} shows the normalized Stokes vector for $\gamma=\gamma_{\mathrm{ref}}$. The component $n_3$ remains constant at $0.140$, while $(n_1,n_2)$ rotate on the Poincar\'e sphere, in agreement with Proposition~\ref{prop:local} and the remark after Proposition~\ref{prop:global}. The degree of polarization stays above $0.999$ during the exchange, so the field is close to a single polarization state at every $z$. Figure~\ref{fig:stokes-balance} verifies the exact global identities \eqref{eq:global-identities}: the measured derivatives $dG_1/dz$ and $dG_2/dz$ coincide with $-\frac{2\gamma}{3}\int S_2S_3\,dt$ and $\frac{2\gamma}{3}\int S_1S_3\,dt$ with median relative residuals of $9.4\times10^{-5}$ and $1.0\times10^{-4}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{energy_gamma.png}
+\caption{Energy exchange between the two components for the initial condition \eqref{eq:exchange-ic} and four values of $\gamma$: (a) $\gamma=0$, (b) $\gamma=-0.007$, (c) $\gamma=-0.014$, (d) $\gamma=-0.028$. Parameters: $\beta_2=0.025$, $\Omega_g=10$, $\Delta\beta=25$, $k=13$, $c_0=1.4$, $\omega=5$; $t\in[-5,5]$, $\Delta t=0.021$; $z\in[0,50]$, $\Delta z=0.0022$.}
+\label{fig:energy-gamma}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fields_exchange.png}
+\caption{Two-component field evolution for the exchange experiment with $\gamma=-0.014$: (a) $|u(z,t)|$ and (b) $|v(z,t)|$. Parameters as in Fig.~\ref{fig:energy-gamma}.}
+\label{fig:fields}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{poincare.png}
+\caption{Global Stokes components for the exchange experiment with $\gamma=-0.014$: (a) normalized components $n_1,n_2,n_3$ versus $z$; (b) trajectory on the Poincar\'e sphere. The component $n_3=0.140$ is conserved, while $(n_1,n_2)$ rotate on a circle of latitude.}
+\label{fig:poincare}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{stokes_balance.png}
+\caption{Verification of the global Stokes identities \eqref{eq:global-identities} for $\gamma=-0.014$: (a) measured derivatives $dG_1/dz$, $dG_2/dz$ versus the right-hand sides of \eqref{eq:global-identities} (dashed line: $y=x$); (b) relative residuals on a logarithmic scale.}
+\label{fig:stokes-balance}
+\end{figure}
+
+\subsection{Collective-coordinate model}
+\label{sec:reduced}
+
+The identities of Sec.~\ref{sec:stokes} are exact, but the integrals in \eqref{eq:global-identities} are not closed. To describe the exchange analytically we project the dynamics onto the two-component sech ansatz
+\begin{equation}
+\label{eq:cc-ansatz}
+u=A(z)\,\mathrm{sech}(\eta w)\,e^{i\varphi_u(z)},\qquad
+v=B(z)\,\mathrm{sech}(\eta w)\,e^{i\varphi_v(z)},\qquad w=z-c_0t,
+\end{equation}
+with real slowly varying amplitudes $A,B$ and phases $\varphi_u,\varphi_v$; the shape parameter $\eta$ is taken from the exact soliton. Inserting \eqref{eq:cc-ansatz} into the exact energy balance \eqref{eq:exchange} and projecting the phase equation onto the same profile (using $\int\mathrm{sech}^4(\eta c_0 t)\,dt/\int\mathrm{sech}^2(\eta c_0 t)\,dt=2/3$) gives, with
+\begin{equation}
+\label{eq:cc-vars}
+E=E_u+E_v,\qquad \varrho=\frac{E_u-E_v}{E},\qquad \Delta=\varphi_v-\varphi_u,\qquad K=\eta c_0E,
+\end{equation}
+the two-dimensional system
+\begin{equation}
+\label{eq:cc-ode}
+\frac{d\varrho}{dz}=-\frac{\gamma K}{9}\left(1-\varrho^2\right)\sin2\Delta,\qquad
+\frac{d\Delta}{dz}=-\frac{2\gamma K}{9}\,\varrho\,\sin^2\Delta.
+\end{equation}
+Equations \eqref{eq:cc-ode} are Hamiltonian with canonical variables $q=K\varrho/4$, $p=\Delta$ and
+\begin{equation}
+\label{eq:cc-H}
+H=\frac{\gamma K^2}{72}\left(\cos2\Delta+2\varrho^2\sin^2\Delta\right)
+=\frac{\gamma K^2}{72}\left(1-2n_3^2\right),
+\qquad n_3=\sqrt{1-\varrho^2}\sin\Delta.
+\end{equation}
+Thus $n_3$ is an integral of motion, the fixed points are the exact vector solitons: $\Delta=0,\pi$ with arbitrary $\varrho$ (the linear-polarization family) and $\varrho=0$, $\Delta=\pm\pi/2$ (the circular-polarization family). On a generic orbit the normalized Stokes vector rotates at constant $n_3$ with angular velocity
+\begin{equation}
+\label{eq:cc-omega}
+\Omega=\frac{2\gamma K}{9}\,n_3=\frac{2\gamma\eta c_0E}{9}\,n_3,
+\end{equation}
+and the oscillation period of $\varrho$ is $2\pi/|\Omega|$.
+
+Figure~\ref{fig:reduced} compares the reduced model \eqref{eq:cc-ode} with the simulation of Fig.~\ref{fig:energy-gamma}(c). With $K=\eta c_0E=796.15$, $\varrho(0)=0.9802$ and $\Delta(0)=\pi/4$, the reduced model gives zero crossings of $\varrho$ at $z=4.94,14.00,23.06,32.11,41.17$ (spacing $9.06$, period $18.1$), while the simulation gives $z=5.24,14.85,24.46,34.07,43.68$ (spacing $9.61$, period $19.2$). The reduced model therefore captures the oscillation with a period that is $5.7\%$ shorter than the simulation. The difference is due to the deformation of the pulse shape during the exchange (the instantaneous overlap factor $\int S_0^2\,dt/\int S_0\,dt$ changes by a few percent relative to the sech estimate), while the exact identities \eqref{eq:global-identities} remain satisfied. The relative-phase panel shows the same phase shift.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{reduced_model.png}
+\caption{Comparison of the simulation (solid) with the collective-coordinate model \eqref{eq:cc-ode} (dashed) for $\gamma=-0.014$: (a) normalized energy imbalance $\varrho=(E_u-E_v)/(E_u+E_v)$ and (b) relative phase $\Delta=\varphi_v-\varphi_u$. Parameters as in Fig.~\ref{fig:energy-gamma}.}
+\label{fig:reduced}
+\end{figure}
+
+\subsection{Linear stability and algebraic polarization transfer}
+\label{sec:stability}
+
+To test whether the exact solitons are stable against polarization perturbations we linearize the conservative system around a stationary solution of the form \eqref{eq:vec-ansatz}. In the comoving frame $w=z-c_0t$ we write
+\begin{equation}
+\label{eq:lin-pert}
+u=e^{i\Theta}\left(Y+p\right),\qquad v=e^{i\Theta}\left(Qe^{i\psi_0}+q\right),
+\end{equation}
+where $Y,Q$ are real, $p,q$ are complex perturbations and $\Theta=kz-\omega t$. For $g=0$ and $\delta=(1-\beta_2c_0\omega)/c_0$ one has $a_1=0$, $a_2=-i\beta_2c_0^2/2$ and $a_0=i\beta_2c_0^2\eta^2/2$; the linearized equations read
+\begin{align}
+\partial_z p &= a_2p''+a_0p+i\gamma\Bigl[\bigl(2Y^2+\tfrac{2}{3}Q^2\bigr)p+\bigl(Y^2+\tfrac{1}{3}Q^2e^{2i\psi_0}\bigr)p^* \nonumber\\
+&\qquad\qquad\qquad +\tfrac{4}{3}YQ\cos\psi_0\,q+\tfrac{2}{3}YQe^{i\psi_0}q^*\Bigr],\label{eq:lin-p}\\
+\partial_z q &= a_2q''+a_0q+i\gamma\Bigl[\bigl(2Q^2+\tfrac{2}{3}Y^2\bigr)q+\bigl(Q^2e^{2i\psi_0}+\tfrac{1}{3}Y^2\bigr)q^* \nonumber\\
+&\qquad\qquad\qquad +\tfrac{4}{3}YQ\cos\psi_0\,p+\tfrac{2}{3}YQe^{i\psi_0}p^*\Bigr],\label{eq:lin-q}
+\end{align}
+together with the complex-conjugate equations. For the scalar soliton ($Q=0$) the $v$ sector decouples:
+\begin{equation}
+\label{eq:lin-scalar}
+\partial_z q=a_2q''+a_0q+i\gamma\left(\tfrac{2}{3}Y^2q+\tfrac{1}{3}Y^2q^*\right).
+\end{equation}
+We discretize \eqref{eq:lin-p}--\eqref{eq:lin-scalar} with Fourier collocation in $w$ ($N=512$ on the periodic interval $[-c_0L,c_0L]$ corresponding to $t\in[-L,L]$) and compute the eigenvalues of the resulting $4N\times4N$ (or $2N\times2N$) matrix.
+
+Figure~\ref{fig:stability}(a,b) shows the spectra. For the scalar soliton with the bright parameters of Table~\ref{tab:params} ($\eta=10.61$, $L=1$) the largest real part is $2.7\times10^{-6}$; for the linear- and circular-polarization vector solitons (parameters of Table~\ref{tab:params}, $L=10$) the largest real parts are $2.0\times10^{-7}$ and $3.5\times10^{-11}$, respectively. These values are at the level of roundoff of the diagonalization: all eigenvalues lie on the imaginary axis and the solitons are spectrally stable. The zero eigenvalues correspond to the symmetries of the problem (translation, global phase and the one-parameter linear-polarization family); for the scalar $v$ sector the zero eigenvalue has algebraic multiplicity two and geometric multiplicity one, i.e.\ a Jordan block of length two (we verified $\mathrm{nullity}(M)=1$ and $\mathrm{nullity}(M^2)=2$). Consequently a generic perturbation excites a generalized neutral mode whose amplitude grows linearly in $z$, and the energy in $v$ grows quadratically:
+\begin{equation}
+\label{eq:algebraic}
+E_v(z)\propto z^2.
+\end{equation}
+This is confirmed by the direct simulation shown in Fig.~\ref{fig:stability}(c): the scalar bright soliton perturbed by $v(0,t)=0.01\,e^{i\pi/4}u(0,t)$ (same parameters, $t\in[-5,5]$, $\Delta t=0.021$, $z\in[0,10]$, $\Delta z=0.0022$) transfers energy to $v$ as $E_v\simeq c z^2$ without exponential growth. There is therefore no exponential polarization instability of the scalar or vector solitons in the conservative limit; the energy exchange of Sec.~\ref{sec:exchange-num} is the nonlinear continuation of this algebraic neutral transfer.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{stability.png}
+\caption{Linear stability. (a) Eigenvalues of the scalar $v$-sector operator \eqref{eq:lin-scalar} near the imaginary axis (bright parameters, $N=512$, zoom $|\mathrm{Im}\,\lambda|\le10$); the largest real part is $2.7\times10^{-6}$. (b) Eigenvalues of the vector operator \eqref{eq:lin-p}--\eqref{eq:lin-q} for the linear- and circular-polarization vector solitons (zoom $|\mathrm{Im}\,\lambda|\le5$); the largest real parts are $2.0\times10^{-7}$ and $3.5\times10^{-11}$. (c) Energy $E_v(z)$ of the scalar soliton perturbed by $v(0,t)=0.01\,e^{i\pi/4}u(0,t)$ (solid) and a quadratic fit $\propto z^2$ (dashed).}
+\label{fig:stability}
+\end{figure}
+
+\subsection{Perturbed vector solitons}
+\label{sec:perturbed}
+
+The collective-coordinate model makes a direct prediction for the exact vector solitons. We take the circular-polarization soliton \eqref{eq:vec-circ} with the bright parameters ($\gamma=-0.014$, $c_0=1.4$, $\eta=10.61$, $A=B=17.19$, $E=79.59$) and perturb the relative phase, $\psi_0=\pi/2+\delta$, with $\delta=0.05$ or $0.2$. Then $n_3=\cos\delta$ and \eqref{eq:cc-omega} predicts
+\begin{equation}
+\label{eq:pert-period}
+T_{\mathrm{pred}}=\frac{2\pi}{|\Omega|}=\frac{9\pi}{|\gamma|\eta c_0E\cos\delta},
+\end{equation}
+which gives $T_{\mathrm{pred}}=1.710$ for $\delta=0.05$ and $1.743$ for $\delta=0.2$. The simulations ($t\in[-5,5]$, $\Delta t=0.021$, $z\in[0,8]$, $\Delta z=0.0022$) give zero-crossing spacings of $n_1$ of $0.792$ and $0.797$, i.e.\ periods $1.584$ and $1.594$, again about $8\%$ below the sech estimate; $n_3$ is conserved to five digits (Fig.~\ref{fig:perturbed}). Because the exact circular-family amplitude scales as $A^2\propto1/|\gamma|$, the product $\gamma E$ in \eqref{eq:pert-period} is independent of $\gamma$: the predicted period is the same for $\gamma=-0.007$, $-0.014$ and $-0.028$. Simulations at these three values indeed give the same measured period $1.584$. This $\gamma$-independence is a distinctive signature of the exact vector-soliton family.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{perturbed_circular.png}
+\caption{Circular-polarization vector soliton perturbed by a relative-phase offset $\delta$: (a) energy imbalance $n_1(z)$ for $\delta=0.05$ and $0.2$; (b) conserved component $n_3(z)$. Parameters: bright set of Table~\ref{tab:params}, $t\in[-5,5]$, $\Delta t=0.021$, $z\in[0,8]$, $\Delta z=0.0022$.}
+\label{fig:perturbed}
+\end{figure}
+
+\subsection{Birefringence sign}
+\label{sec:birefringence}
+
+We now compare the same-sign birefringence of Eq.~\eqref{eq:model} ($\sigma=+1$) with the standard opposite-sign pair ($\sigma=-1$) using the solver with $\Delta\beta_v=\sigma\Delta\beta$. Two initial conditions are used with the bright parameters of Table~\ref{tab:params}: (i) the exchange initial condition \eqref{eq:exchange-ic}; (ii) the exact circular-polarization vector soliton \eqref{eq:vec-circ}, which is stationary for $\sigma=+1$.
+
+The results are shown in Fig.~\ref{fig:birefringence}. For $\sigma=+1$ the exchange condition gives the full periodic exchange of Fig.~\ref{fig:energy-gamma}(c) ($E_u\in[0.27,53.3]$), and the circular soliton is stationary ($E_u=E_v=39.79$). For $\sigma=-1$ the relative phase rotates rapidly at the linear rate $\Delta\beta$: in the exchange case $n_2$ and $n_3$ oscillate between about $-0.2$ and $0.2$ (Fig.~\ref{fig:birefringence}(b)), and $E_u$ stays within $[53.03,53.08]$, i.e.\ its variation is reduced from about $53$ to $0.05$---a suppression of the coherent exchange by roughly three orders of magnitude. The circular soliton is no longer stationary: its energy oscillates by up to about $8\%$ and its Stokes vector rotates rapidly with $n_2\in[-1,1]$. The suppression is the expected averaging of the FWM term $\propto e^{2i\Delta}$ when the relative phase accumulates linearly at rate $\Delta\beta$: the exact common-carrier solitons and the coherent exchange exist only for the degenerate ($\sigma=+1$) linear part.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{birefringence.png}
+\caption{Birefringence-sign test. (a) Energy $E_u(z)$ for the exchange initial condition \eqref{eq:exchange-ic} with $\sigma=+1$ (same sign, blue) and $\sigma=-1$ (opposite sign, red); parameters as in Fig.~\ref{fig:energy-gamma}. (b) Normalized Stokes components $n_2,n_3$ for $\sigma=-1$ in the range $z\in[0,4]$, showing the rapid linear rotation. The same qualitative behaviour is found for the circular vector soliton: stationary at $\sigma=+1$, rotating at $\sigma=-1$.}
+\label{fig:birefringence}
+\end{figure}
+
+\subsection{Nonlinearity strength and radiation}
+\label{sec:radiation}
+
+The exchange experiments of Fig.~\ref{fig:energy-gamma} show that increasing $|\gamma|$ accelerates the polarization oscillation (approximately as $1/|\gamma|$ in the regular-exchange regime) and eventually destabilizes the pulse: at $\gamma=-0.028$ the oscillation period drifts at large $z$ and the pulse emits dispersive radiation. To illustrate this regime we integrate the same initial condition \eqref{eq:exchange-ic} for $\gamma=-0.02$ and $\gamma=-0.04$ over $z\in[0,500]$ with the parameters $k=12.8$, $c_0=1.5$, $\omega=4.2$, $\beta_2=0.04$, $\Omega_g=10$, $\Delta\beta=21$, $t\in[-6,6]$, $\Delta t=0.021$, $\Delta z=0.0022$ (Fig.~\ref{fig:radiation}). At these larger nonlinearities the initial pulse no longer balances the nonlinearity: it sheds radiation and the regular exchange pattern of Fig.~\ref{fig:energy-gamma} is replaced by a modulated, radiating state. The validated scheme of Sec.~\ref{sec:numerical} is essential for resolving these long propagations without numerical artifacts.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{radiation_g02.png}
+\subcaption{$\gamma=-0.02$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{radiation_g04.png}
+\subcaption{$\gamma=-0.04$.}
+\end{subfigure}
+\caption{Radiation emitted by the exchange initial condition \eqref{eq:exchange-ic} at larger $|\gamma|$: $|u(z,t)|$ for (a) $\gamma=-0.02$ and (b) $\gamma=-0.04$. Initial condition: bright soliton with $\gamma_{\mathrm{ref}}=-0.01$ and $v(0,t)=0.1e^{i\pi/4}u(0,t)$. Parameters: $k=12.8$, $c_0=1.5$, $\omega=4.2$, $\beta_2=0.04$, $\Omega_g=10$, $\Delta\beta=21$, $t\in[-6,6]$, $\Delta t=0.021$, $z\in[0,500]$, $\Delta z=0.0022$.}
+\label{fig:radiation}
+\end{figure}
+
+\subsection{Implications for polarization-resolved chaos}
+\label{sec:implications}
+
+The results above allow us to separate the conservative polarization dynamics from the genuinely dissipative effects that drive the chaotic behaviour reported in Ref.~\cite{Ma2026}.
+
+\begin{enumerate}
+\item \emph{PLVS.} A polarization-locked vector soliton is a state with a fixed normalized Stokes vector. In the conservative model the exact vector solitons are precisely the fixed points of the nonlinear Stokes dynamics: the linear-polarization family lies on the equator $n_3=0$ with arbitrary $n_1=\cos2\theta$, $n_2=\sin2\theta$, and the circular family sits at the poles $n_3=\pm1$. Because $\sin2\psi_0=0$ for these states, the FWM exchange vanishes, consistent with the locked polarization observed in Ref.~\cite{Ma2026}. In the presence of gain, saturation and the saturable absorber, the Stokes vector is no longer fixed by the conservative identities, but the locked state remains a natural attractor.
+\item \emph{PRVS.} When the relative phase is unlocked, the conservative dynamics rotates $(n_1,n_2)$ about $n_3$ at the nonlinear polarization rotation rate \eqref{eq:cc-omega}, with $n_3$ conserved. This rotation is the conservative core of the polarization-rotating dynamics. Period-doubling cascades and chaos require the dissipation terms of the cavity model (saturable gain, saturable absorber and polarization controller), which break the conservation of $G_3$ and allow the Stokes vector to leave the latitude circle. The validated solver and the Stokes diagnostics used here provide a direct route to reproduce and extend the parameter scans of Ref.~\cite{Ma2026}.
+\item \emph{Birefringence sign.} Equation (1) of Ref.~\cite{Ma2026} has $\sigma=+1$, so its $\Delta\beta$ term is a common phase and the beat length $L_b$ does not produce linear birefringence. Our test shows that with the standard opposite-sign birefringence ($\sigma=-1$) the coherent exchange is suppressed and the common-carrier vector solitons cease to be stationary. The PLVS/PRVS distinction reported in Ref.~\cite{Ma2026} must therefore arise from the polarization-controller map and the saturable absorber (and, if the intended model has opposite signs, from the interplay of that map with the suppressed exchange), not from $L_b$ alone. Specifying the sign convention is essential for reproducing those results.
+\item \emph{Stokes definitions.} The Stokes parameters of Ref.~\cite{Ma2026} contain typographical errors: $S_1$ should be $|u|^2-|v|^2$ and $S_3$ should be $2\,\mathrm{Im}(u^*v)$ (with the conventional choice used here). The present analysis provides consistent definitions and exact identities that can be used to check the numerical diagnostics.
+\end{enumerate}
