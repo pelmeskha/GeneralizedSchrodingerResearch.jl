@@ -1,4 +1,4 @@
-using GeneralizedSchrodingerResearch.CoupledGL: solve_coupled_gl_fd, RESULTS_DIR
+using GeneralizedSchrodingerResearch.CoupledGL: solve_coupled_gl, RESULTS_DIR
 include(joinpath(@__DIR__, "case_setup.jl"))
 using GeneralizedSchrodingerResearch.Utilities: field_error
 using GeneralizedSchrodingerResearch.Plotting: plot_coupled_gl, plot_energy_evolution
@@ -14,7 +14,7 @@ store_every = 10   # keep every 0.01 in z: the full fields would not fit in memo
 
 println("bc = $BC, β2 = $(args.β2), Ω_g = $(args.Ω_g), Δβ = $(args.Δβ), γ = $(args.γ), δ = $(args.δ), ψ0 = $(args.ψ0)")
 
-T, z, u, v = solve_coupled_gl_fd(zspan, Tspan, dz, N_T, u0, v0, args.Δβ, args.δ, args.β2, args.g, args.Ω_g, args.γ; bc=BC, store_every=store_every)
+T, z, u, v = solve_coupled_gl(zspan, Tspan, dz, N_T, u0, v0, args.Δβ, args.δ, args.β2, args.g, args.Ω_g, args.γ; method=:finite_difference, bc=BC, store_every=store_every)
 
 true_u_filed = [true_u(zi, tj) for tj in T, zi in z]
 true_v_filed = [true_v(zi, tj) for tj in T, zi in z]

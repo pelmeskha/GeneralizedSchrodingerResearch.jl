@@ -1,4 +1,4 @@
-using GeneralizedSchrodingerResearch.CoupledGL: max_relative_error_over_run_fd, save_convergence_csv, RESULTS_DIR
+using GeneralizedSchrodingerResearch.CoupledGL: max_relative_error_over_run, save_convergence_csv, RESULTS_DIR
 include(joinpath(@__DIR__, "case_setup.jl"))
 using GeneralizedSchrodingerResearch.Plotting: plot_convergence
 using Printf
@@ -40,7 +40,7 @@ function run_study(setup, bc; vary, values, fixed, xlabel, tag, expected_order)
         dz = vary === :dz ? x : fixed.dz
         dt = vary === :dt ? x : fixed.dt
         N_T = round(Int, (setup.Tspan[2] - setup.Tspan[1]) / dt) + 1
-        r = max_relative_error_over_run_fd(setup, dz, N_T; bc=bc)
+        r = max_relative_error_over_run(setup, dz, N_T; method=:finite_difference, bc=bc)
         @printf("bc = %s, dz = %.5f, dT = %.5f, N_T = %d, N_z = %d, max relative error = %.6f %% (%.1f s)\n",
                 bc, dz, r.dT, N_T, r.N_z, r.max_relative_error_percent, r.runtime)
         push!(rows, [dz, r.dT, N_T, r.N_z, r.max_relative_error_percent, r.runtime])

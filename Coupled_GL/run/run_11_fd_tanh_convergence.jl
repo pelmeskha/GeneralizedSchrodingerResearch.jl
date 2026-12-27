@@ -1,4 +1,4 @@
-using GeneralizedSchrodingerResearch.CoupledGL: max_relative_error_over_run_fd, save_convergence_csv, RESULTS_DIR
+using GeneralizedSchrodingerResearch.CoupledGL: max_relative_error_over_run, save_convergence_csv, RESULTS_DIR
 include(joinpath(@__DIR__, "case_setup.jl"))
 using GeneralizedSchrodingerResearch.Plotting: plot_convergence
 using Printf
@@ -18,7 +18,7 @@ function run_convergence(setup, dt_list)
     rows = []
     for dt in dt_list
         N_T = round(Int, (setup.Tspan[2] - setup.Tspan[1]) / dt) + 1
-        r = max_relative_error_over_run_fd(setup, DZ_FIXED, N_T; bc=BC)
+        r = max_relative_error_over_run(setup, DZ_FIXED, N_T; method=:finite_difference, bc=BC)
         @printf("dt = %.4f, dz = %.5f, N_T = %d, N_z = %d, max relative error = %.6f %% (%.1f s)\n",
                 r.dT, DZ_FIXED, N_T, r.N_z, r.max_relative_error_percent, r.runtime)
         push!(rows, [r.dT, DZ_FIXED, N_T, r.N_z, r.max_relative_error_percent, r.runtime])
